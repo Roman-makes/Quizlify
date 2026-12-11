@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Teacher Resources — Quizlify</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F97316'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('quizlify-theme'),c=localStorage.getItem('quizlify-accent')}catch(e){}var d=document.documentElement;d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.accent=c||'orange'</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+body{min-height:100vh;background:var(--bg);color:var(--fg);padding:0;display:block}
+.res-page{padding:clamp(36px,6vw,76px) 20px 84px}
+.res-shell{width:min(100%,1040px);margin:0 auto}
+.res-hero{padding:clamp(24px,4vw,42px);border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);box-shadow:8px 8px 0 var(--orange);margin-bottom:32px}
+.res-hero h1{font-family:var(--head);font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.025em;margin:0 0 10px}
+.res-hero p{color:var(--mut);margin:0 0 20px;max-width:65ch}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.res-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:2px solid var(--fg);border-radius:14px;background:var(--orange);color:var(--on-accent);font:800 .95rem var(--body,"Nunito Sans",sans-serif);text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
+.res-btn.sec{background:var(--bar);color:var(--barfg);border-color:var(--bar)}
+.res-btn.outline{background:var(--bg);color:var(--fg)}
+.res-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{min-height:40px;padding:0 16px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--fg);font:800 .95rem var(--body,"Nunito Sans",sans-serif);cursor:pointer}
+.tab-btn:hover{border-color:var(--orange);background:var(--tint)}
+.tab-btn.active{border-color:var(--fg);background:var(--orange);color:var(--on-accent)}
+.search-box{flex:1 1 240px;max-width:340px}
+.search-box input{width:100%;min-height:42px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:700 .95rem var(--body,"Nunito Sans",sans-serif)}
+.search-box input:focus,.tab-btn:focus-visible,.res-link:focus-visible,.add-panel input:focus,.add-panel select:focus,.add-panel textarea:focus,.res-btn:focus-visible,.del-res-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.add-panel{margin-top:20px;padding:20px;border:2px solid var(--line);border-radius:16px;background:var(--tint)}
+.add-panel h2{font-family:var(--head);font-size:1.35rem;margin:0 0 6px}
+.add-panel .add-sub{margin:0 0 16px;font-size:.94rem;color:var(--mut)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:800;font-size:.92rem;color:var(--fg)}
+.add-panel input,.add-panel select,.add-panel textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:700 .95rem var(--body,"Nunito Sans",sans-serif)}
+.add-panel input,.add-panel select{min-height:44px}
+.add-panel textarea{min-height:84px;resize:vertical}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.res-status{margin:10px 0 0;min-height:22px;font-weight:800;color:var(--orange)}
+.subjects-grid{display:grid;gap:28px}
+.subject-card{padding:clamp(20px,3.5vw,32px);border:2px solid var(--fg);border-radius:var(--r);background:var(--bg)}
+.subject-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.subject-head h2{font-family:var(--head);font-size:clamp(1.45rem,3vw,1.95rem);margin:0}
+.subject-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;background:var(--tint);border:1px solid var(--line);font-weight:800;font-size:.88rem;color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:22px}
+.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--tint)}
+.panel h3{font-family:var(--head);font-size:1.12rem;margin:0 0 12px}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.link-item{display:flex;flex-direction:column;gap:6px}
+.res-link{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+.res-link:hover{border-color:var(--orange);transform:translateY(-1px)}
+.res-link strong{display:block;font-size:.98rem;margin-bottom:2px}
+.res-link span{display:block;font-size:.86rem;color:var(--mut)}
+.summary-section h3{font-family:var(--head);font-size:1.12rem;margin:0 0 12px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.summary-item{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.summary-item .q-tag{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:99px;background:var(--orange);color:var(--on-accent);font-size:.78rem;font-weight:800}
+.summary-item h4{margin:0 0 6px;font-size:1rem;font-family:var(--head)}
+.summary-item p{margin:0;font-size:.92rem;line-height:1.5;color:var(--mut)}
+.custom-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.custom-badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--line);font-size:.74rem;font-weight:800;color:var(--mut)}
+.del-res-btn{padding:4px 10px;border:1px solid var(--bad,#b42318);border-radius:8px;background:var(--bg);color:var(--bad,#b42318);font:800 .78rem var(--body,"Nunito Sans",sans-serif);cursor:pointer}
+.del-res-btn:hover{filter:brightness(.95)}
+.empty-state{padding:32px;text-align:center;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut);font-weight:700}
+.hidden{display:none!important}
+@media(max-width:600px){.res-page{padding:28px 14px 56px}.search-box{max-width:none}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html#top" aria-label="Quizlify home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="ac"/><path d="M9 17l5 5 9-11" fill="none" class="ck" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Quizlify</span>
+    </a>
+  </div>
+
+  <div class="nav">
+    <button class="hb" id="hb" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a class="nl" href="index.html#top">Home</a></li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-t">Teachers <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-t">
+          <li><a href="Teacher question.html">Questions</a></li>
+          <li><a href="Test score.html" >Test Scores</a></li>
+          <li><a href="teacher_resources_quizlify.html" aria-current="page">Resources</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-s">Students <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-s">
+          <li><a href="Questions.html">Test</a></li>
+          <li><a href="Questions.html">Practice</a></li>
+          <li><a href="Results.html">Results</a></li>
+        </ul>
+      </li>
+      <li><a class="nl" href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <div class="tools">
+      <button class="theme" id="theme" aria-label="Switch to dark mode">
+        <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+      </button>
+      <div class="pwrap" id="pwrap">
+        <button class="prof" id="profBtn" type="button" aria-label="Profile and accounts" aria-haspopup="true" aria-expanded="false" aria-controls="pp"><svg class="ic"><use href="#i-user"/></svg></button>
+        <div class="pp" id="pp" role="group" aria-label="Profile">
+          <div class="who"><span class="av" id="av"></span><div class="at"><span class="un" id="un"></span><span class="em" id="em"></span></div></div>
+          <h2 class="ph">Accounts</h2>
+          <ul id="accList"></ul>
+          <p class="em pad" id="noAcc" hidden>No accounts yet.</p>
+          <button class="pi" id="addBtn" type="button" aria-expanded="false" aria-controls="addForm">Add account</button>
+          <form class="aform" id="addForm" hidden novalidate autocomplete="off">
+            <label class="fld" for="fn">Username<input id="fn" name="username" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="fld" for="fe">Gmail or email<input id="fe" name="email" type="email" maxlength="80" autocomplete="off" inputmode="email"></label>
+            <p class="err" id="err" role="alert"></p>
+            <p class="note">Demo only: this is not real Google sign-in, and no password is needed.</p>
+            <div class="row"><button class="btn" type="submit">Add account</button><button class="btn2" type="button" id="cancel">Cancel</button></div>
+          </form>
+          <button class="pi" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings <svg class="ic chev"><use href="#i-chev"/></svg></button>
+          <div id="setBox" hidden><p class="ph">Colour theme</p><div class="sw"><button class="swb" type="button" data-c="orange" aria-pressed="false"><span class="dot" style="background:#F97316;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Orange</button><button class="swb" type="button" data-c="purple" aria-pressed="false"><span class="dot" style="background:#7C3AED;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Purple</button><button class="swb" type="button" data-c="blue" aria-pressed="false"><span class="dot" style="background:#2563EB;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Blue</button><button class="swb" type="button" data-c="red" aria-pressed="false"><span class="dot" style="background:#DC2626;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Red</button><button class="swb" type="button" data-c="yellow" aria-pressed="false"><span class="dot" style="background:#EAB308;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Yellow</button><button class="swb" type="button" data-c="green" aria-pressed="false"><span class="dot" style="background:#15803D;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Green</button></div></div>
+          <button class="pi out" id="outBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="res-page">
+  <div class="res-shell">
+    <section class="res-hero">
+      <h1>Teacher Resources</h1>
+      <p>
+        Browse Wikipedia reference articles, curated YouTube lessons, and quick
+        question summaries for every quiz subject—or add your own links and notes
+        for the class.
+      </p>
+      <div class="res-actions">
+        <button class="res-btn" id="toggle-add-resource" type="button" aria-expanded="false" aria-controls="add-resource-panel">+ Add new resource</button>
+        <a class="res-btn outline" href="Teacher question.html">Add or manage questions</a>
+        <a class="res-btn sec" href="Questions.html">Open quiz engine</a>
+      </div>
+
+      <section class="add-panel hidden" id="add-resource-panel" aria-labelledby="add-res-heading">
+        <h2 id="add-res-heading">Add a New Resource</h2>
+        <p class="add-sub">Add a Wikipedia link, YouTube video, or question summary to any subject. It saves in your browser and appears immediately below.</p>
+        <form id="resource-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="res-subject">Subject</label>
+              <select id="res-subject" required>
+                <option value="Geography">Geography</option>
+                <option value="History">History</option>
+                <option value="Science">Science</option>
+                <option value="Maths">Maths</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-type">Resource type</label>
+              <select id="res-type" required>
+                <option value="wikipedia">Wikipedia Reference</option>
+                <option value="youtube">YouTube Video Lesson</option>
+                <option value="summary">Question Summary / Note</option>
+              </select>
+            </div>
+            <div class="field" id="tag-field" hidden>
+              <label for="res-tag">Difficulty / Tag</label>
+              <select id="res-tag">
+                <option value="Easy">Easy</option>
+                <option value="Hard">Hard</option>
+                <option value="Teacher Note">Teacher Note</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="res-title">Title</label>
+              <input id="res-title" type="text" maxlength="120" required placeholder="e.g., Plate Tectonics — Wikipedia">
+            </div>
+            <div class="field full" id="url-field">
+              <label for="res-url">Link URL</label>
+              <input id="res-url" type="url" maxlength="300" placeholder="https://en.wikipedia.org/wiki/...">
+            </div>
+            <div class="field full">
+              <label for="res-desc">Description or Summary</label>
+              <textarea id="res-desc" maxlength="400" required placeholder="Brief description of what this resource covers or key facts for students."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="res-btn" type="submit">Save resource</button>
+            <button class="res-btn outline" id="cancel-add-resource" type="button">Cancel</button>
+          </div>
+          <p class="res-status" id="resource-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="filter-bar">
+        <div class="tabs" role="tablist" aria-label="Filter by subject">
+          <button class="tab-btn active" type="button" data-subject="all" aria-selected="true">All subjects</button>
+          <button class="tab-btn" type="button" data-subject="Geography" aria-selected="false">Geography</button>
+          <button class="tab-btn" type="button" data-subject="History" aria-selected="false">History</button>
+          <button class="tab-btn" type="button" data-subject="Science" aria-selected="false">Science</button>
+          <button class="tab-btn" type="button" data-subject="Maths" aria-selected="false">Maths</button>
+        </div>
+        <div class="search-box">
+          <label class="skip" for="res-search">Search resources</label>
+          <input id="res-search" type="search" placeholder="Filter by topic or keyword...">
+        </div>
+      </div>
+    </section>
+
+    <div class="subjects-grid" id="subjects-grid">
+      <!-- Geography -->
+      <article class="subject-card" data-subject="Geography">
+        <div class="subject-head">
+          <h2>Geography</h2>
+          <span class="subject-badge">Continents, Capitals &amp; Landforms</span>
+        </div>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Wikipedia References</h3>
+            <ul class="link-list" data-list="wikipedia">
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Geography" target="_blank" rel="noopener noreferrer">
+                  <strong>Geography — Wikipedia</strong>
+                  <span>Overview of physical and human geography, cartography, and Earth systems.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Strait_of_Gibraltar" target="_blank" rel="noopener noreferrer">
+                  <strong>Strait of Gibraltar — Wikipedia</strong>
+                  <span>The narrow waterway separating Spain (Europe) and Morocco (Africa).</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Ural_Mountains" target="_blank" rel="noopener noreferrer">
+                  <strong>Ural Mountains — Wikipedia</strong>
+                  <span>Mountain range running north–south through Russia between Europe and Asia.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h3>YouTube Video Lessons</h3>
+            <ul class="link-list" data-list="youtube">
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=hNVD8fyIsEI" target="_blank" rel="noopener noreferrer">
+                  <strong>World Geography Made Easy</strong>
+                  <span>Miacademy Learning Channel · 6 min · Seven continents &amp; major oceans.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=1hnL-TqyBuw" target="_blank" rel="noopener noreferrer">
+                  <strong>World Geography — Continents, Oceans, Rivers &amp; Mountains</strong>
+                  <span>MathwithMrAlmeida · 5 min · Key global rivers, mountain chains, and oceans.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=7CPv0NSIG2M" target="_blank" rel="noopener noreferrer">
+                  <strong>The Plate Tectonics Revolution (Crash Course Geography #19)</strong>
+                  <span>CrashCourse · 11 min · How continents, oceans, and mountain chains form.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="summary-section">
+          <h3>Question Summaries &amp; Key Facts</h3>
+          <div class="summary-grid" data-list="summary">
+            <div class="summary-item">
+              <span class="q-tag">Easy</span>
+              <h4>Capitals, Oceans &amp; Continents</h4>
+              <p>Tokyo is the capital of Japan and Kathmandu is the capital of Nepal. The Pacific Ocean is the largest ocean, Australia is the smallest continent by land area, and the Andes form the longest continental mountain chain.</p>
+            </div>
+            <div class="summary-item">
+              <span class="q-tag">Hard</span>
+              <h4>Straits, Rivers &amp; Landlocked Nations</h4>
+              <p>The Tigris flows through Baghdad, Kazakhstan is the world's largest landlocked country, the Strait of Gibraltar separates Spain and Morocco, Vientiane is the capital of Laos, and Ethiopia was historically called Abyssinia.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- History -->
+      <article class="subject-card" data-subject="History">
+        <div class="subject-head">
+          <h2>History</h2>
+          <span class="subject-badge">Civilizations, Empires &amp; Revolutions</span>
+        </div>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Wikipedia References</h3>
+            <ul class="link-list" data-list="wikipedia">
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Peace_of_Westphalia" target="_blank" rel="noopener noreferrer">
+                  <strong>Peace of Westphalia — Wikipedia</strong>
+                  <span>The 1648 treaties that ended the Thirty Years' War and shaped modern statehood.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Meiji_Restoration" target="_blank" rel="noopener noreferrer">
+                  <strong>Meiji Restoration — Wikipedia</strong>
+                  <span>The 1868 political and industrial transformation of Japan.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Mansa_Musa" target="_blank" rel="noopener noreferrer">
+                  <strong>Mansa Musa — Wikipedia</strong>
+                  <span>14th-century ruler of the Mali Empire, famous for his wealth and patronage of Timbuktu.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h3>YouTube Video Lessons</h3>
+            <ul class="link-list" data-list="youtube">
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=lkKrXxawzDw" target="_blank" rel="noopener noreferrer">
+                  <strong>French Revolution (1789–1799) Explained</strong>
+                  <span>Exam Notes Junction · Quick overview of causes, the Bastille, and key events.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=Pd6E38FfuMg" target="_blank" rel="noopener noreferrer">
+                  <strong>Napoleon Bonaparte (Crash Course European History #22)</strong>
+                  <span>CrashCourse · 16 min · Post-revolutionary France and European politics.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=8w4Ku6l7OEI" target="_blank" rel="noopener noreferrer">
+                  <strong>Revolutions in World History (Crash Course #226)</strong>
+                  <span>CrashCourse · 14 min · How modern revolutions reshape governments and societies.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="summary-section">
+          <h3>Question Summaries &amp; Key Facts</h3>
+          <div class="summary-grid" data-list="summary">
+            <div class="summary-item">
+              <span class="q-tag">Easy</span>
+              <h4>Foundations &amp; Major Milestones</h4>
+              <p>George Washington was the first US president, Ancient Egyptians built the pyramids of Giza, the ancient Olympics began in Greece, Titanic sank in 1912, Joan of Arc was the Maid of Orléans, and World War II ended in 1945.</p>
+            </div>
+            <div class="summary-item">
+              <span class="q-tag">Hard</span>
+              <h4>Empires, Treaties &amp; Turning Points</h4>
+              <p>Qin Shi Huang unified China, Justinian I ordered the Corpus Juris Civilis, the 1648 Peace of Westphalia ended the Thirty Years' War, Mansa Musa ruled the Mali Empire, and the storming of the Bastille sparked the French Revolution.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Science -->
+      <article class="subject-card" data-subject="Science">
+        <div class="subject-head">
+          <h2>Science</h2>
+          <span class="subject-badge">Biology, Chemistry &amp; Physics</span>
+        </div>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Wikipedia References</h3>
+            <ul class="link-list" data-list="wikipedia">
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Photosynthesis" target="_blank" rel="noopener noreferrer">
+                  <strong>Photosynthesis — Wikipedia</strong>
+                  <span>How plants convert carbon dioxide, water, and sunlight into glucose and oxygen.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Mitosis" target="_blank" rel="noopener noreferrer">
+                  <strong>Mitosis — Wikipedia</strong>
+                  <span>Cell division producing two genetically identical daughter cells.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Tungsten" target="_blank" rel="noopener noreferrer">
+                  <strong>Tungsten — Wikipedia</strong>
+                  <span>Chemical element with symbol W (from wolfram) and the highest melting point of pure metals.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h3>YouTube Video Lessons</h3>
+            <ul class="link-list" data-list="youtube">
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=sQK3Yr4Sc_k" target="_blank" rel="noopener noreferrer">
+                  <strong>Photosynthesis (Crash Course Biology #8)</strong>
+                  <span>CrashCourse · 13 min · Chloroplasts, carbon dioxide fixation, and light reactions.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=L0k-enzoeOM" target="_blank" rel="noopener noreferrer">
+                  <strong>Mitosis: Splitting Up is Complicated (Crash Course Biology #12)</strong>
+                  <span>CrashCourse · 11 min · Step-by-step phases of cell division.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=skPOXcVvS5c" target="_blank" rel="noopener noreferrer">
+                  <strong>Mitosis &amp; the Cell Cycle (Crash Course Biology #29)</strong>
+                  <span>CrashCourse · 11 min · How cells regulate growth and division.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="summary-section">
+          <h3>Question Summaries &amp; Key Facts</h3>
+          <div class="summary-grid" data-list="summary">
+            <div class="summary-item">
+              <span class="q-tag">Easy</span>
+              <h4>Everyday Science &amp; Symbols</h4>
+              <p>Mars is the Red Planet, plants absorb carbon dioxide for photosynthesis, H2O is water, tungsten has the symbol W, gravity pulls objects toward Earth, and the heart pumps blood around the body.</p>
+            </div>
+            <div class="summary-item">
+              <span class="q-tag">Hard</span>
+              <h4>Atoms, Cells &amp; SI Units</h4>
+              <p>An atomic nucleus contains protons and neutrons, mitosis creates two genetically identical cells, dendrites receive incoming signals in a neuron, nitrogen makes up ~78% of Earth's atmosphere, pure water has pH 7, and capacitance is measured in Farads.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Maths -->
+      <article class="subject-card" data-subject="Maths">
+        <div class="subject-head">
+          <h2>Maths</h2>
+          <span class="subject-badge">Arithmetic, Algebra, Geometry &amp; Probability</span>
+        </div>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Wikipedia References</h3>
+            <ul class="link-list" data-list="wikipedia">
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Mathematics" target="_blank" rel="noopener noreferrer">
+                  <strong>Mathematics — Wikipedia</strong>
+                  <span>Core branches including arithmetic, algebra, geometry, and probability.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Statistics" target="_blank" rel="noopener noreferrer">
+                  <strong>Statistics — Wikipedia</strong>
+                  <span>Measures of center (mean, median, mode) and data interpretation.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://en.wikipedia.org/wiki/Probability_theory" target="_blank" rel="noopener noreferrer">
+                  <strong>Probability Theory — Wikipedia</strong>
+                  <span>Calculating likelihoods for dice rolls, events, and experiments.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h3>YouTube Video Lessons</h3>
+            <ul class="link-list" data-list="youtube">
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=Ld7Vxb5XV6A" target="_blank" rel="noopener noreferrer">
+                  <strong>Using Algebra to Find Angle Measures</strong>
+                  <span>Khan Academy · 5 min · Combining linear equations with geometric angle rules.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=FE9xbaMnYV8" target="_blank" rel="noopener noreferrer">
+                  <strong>Equation Practice with Angles</strong>
+                  <span>Khan Man Math · 10 min · Worked examples solving for unknown variables.</span>
+                </a>
+              </li>
+              <li>
+                <a class="res-link" href="https://www.youtube.com/watch?v=H-E5rlpCVu4" target="_blank" rel="noopener noreferrer">
+                  <strong>Angles Formed by Parallel Lines and Transversals</strong>
+                  <span>Khan Academy · 7 min · Visual breakdown of angle relationships in geometry.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="summary-section">
+          <h3>Question Summaries &amp; Key Facts</h3>
+          <div class="summary-grid" data-list="summary">
+            <div class="summary-item">
+              <span class="q-tag">Easy</span>
+              <h4>Core Arithmetic &amp; Shapes</h4>
+              <p>Covers times tables (12 &times; 12 = 144, 7 &times; 8 = 56), basic division and halves (half of 50 is 25; 100 &divide; 4 = 25), addition (9 + 6 = 15), and polygon basics (a triangle has 3 sides).</p>
+            </div>
+            <div class="summary-item">
+              <span class="q-tag">Hard</span>
+              <h4>Algebra, Polygons &amp; Probability</h4>
+              <p>Solve 3x + 7 = 25 by subtracting 7 and dividing by 3 (x = 6). A hexagon's interior angles sum to (6 &minus; 2) &times; 180&deg; = 720&deg;. 15% of 240 is 36, &radic;2025 = 45, and rolling an even number on a fair 6-sided die has probability 3/6 = 1/2.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <p class="empty-state hidden" id="empty-state">No resources match that filter. Try clearing the search or choosing "All subjects".</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <h2>About</h2>
+      <ul>
+        <li><a href="#" data-soon="Contact Us">Contact Us</a></li>
+        <li><a href="#" data-soon="Company">Company</a></li>
+        <li><a href="#" data-soon="Careers">Careers</a></li>
+        <li><a href="#" data-soon="Events">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Solutions</h2>
+      <ul>
+        <li><a href="#" data-soon="For Schools">For Schools</a></li>
+        <li><a href="#" data-soon="For Higher Education">For Higher Education</a></li>
+        <li><a href="#" data-soon="For Teachers">For Teachers</a></li>
+        <li><a href="#" data-soon="For Students">For Students</a></li>
+        <li><a href="#" data-soon="For Family and Friends">For Family and Friends</a></li>
+        <li><a href="#" data-soon="For Kids and Parents">For Kids and Parents</a></li>
+        <li><a href="#" data-soon="For Communities">For Communities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="#" data-soon="Help Center">Help Center</a></li>
+        <li><a href="#" data-soon="Blog">Blog</a></li>
+        <li><a href="#" data-soon="Webinars">Webinars</a></li>
+        <li><a href="#" data-soon="Safety Center">Safety Center</a></li>
+        <li><a href="#" data-soon="Guides">Guides</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 Quizlify</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  "use strict";
+
+  const RESOURCES_STORAGE_KEY = "quickQuizTeacherResources";
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const subjectCards = document.querySelectorAll(".subject-card");
+  const searchInput = document.getElementById("res-search");
+  const emptyState = document.getElementById("empty-state");
+
+  const toggleAddBtn = document.getElementById("toggle-add-resource");
+  const cancelAddBtn = document.getElementById("cancel-add-resource");
+  const addPanel = document.getElementById("add-resource-panel");
+  const resourceForm = document.getElementById("resource-form");
+  const resTypeSelect = document.getElementById("res-type");
+  const urlField = document.getElementById("url-field");
+  const tagField = document.getElementById("tag-field");
+  const resUrlInput = document.getElementById("res-url");
+  const resTitleInput = document.getElementById("res-title");
+  const resDescInput = document.getElementById("res-desc");
+  const resourceMessage = document.getElementById("resource-message");
+
+  let activeSubject = "all";
+
+  function getSavedResources() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RESOURCES_STORAGE_KEY) || "[]");
+      if (!Array.isArray(saved)) return [];
+      return saved.filter((item) =>
+        item &&
+        typeof item.id === "string" &&
+        typeof item.subject === "string" &&
+        typeof item.type === "string" &&
+        typeof item.title === "string" &&
+        typeof item.description === "string"
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  function saveResources(items) {
+    localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function renderCustomResources() {
+    document.querySelectorAll("[data-custom-resource='true']").forEach((el) => el.remove());
+
+    const items = getSavedResources();
+    items.forEach((item) => {
+      const card = document.querySelector(`.subject-card[data-subject="${item.subject}"]`);
+      if (!card) return;
+
+      const listContainer = card.querySelector(`[data-list="${item.type}"]`);
+      if (!listContainer) return;
+
+      if (item.type === "summary") {
+        const box = document.createElement("div");
+        box.className = "summary-item";
+        box.setAttribute("data-custom-resource", "true");
+
+        const tag = document.createElement("span");
+        tag.className = "q-tag";
+        tag.textContent = item.tag || "Teacher Note";
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.title;
+
+        const body = document.createElement("p");
+        body.textContent = item.description;
+
+        const meta = document.createElement("div");
+        meta.className = "custom-meta";
+
+        const badge = document.createElement("span");
+        badge.className = "custom-badge";
+        badge.textContent = "Teacher added";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-res-btn";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteResource(item.id));
+
+        meta.append(badge, delBtn);
+        box.append(tag, heading, body, meta);
+        listContainer.appendChild(box);
+      } else {
+        const li = document.createElement("li");
+        li.className = "link-item";
+        li.setAttribute("data-custom-resource", "true");
+
+        const link = document.createElement("a");
+        link.className = "res-link";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const strong = document.createElement("strong");
+        strong.textContent = item.title;
+
+        const span = document.createElement("span");
+        span.textContent = item.description;
+
+        link.append(strong, span);
+
+        const meta = document.createElement("div");
+        meta.className = "custom-meta";
+
+        const badge = document.createElement("span");
+        badge.className = "custom-badge";
+        badge.textContent = "Teacher added";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-res-btn";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteResource(item.id));
+
+        meta.append(badge, delBtn);
+        li.append(link, meta);
+        listContainer.appendChild(li);
+      }
+    });
+
+    applyFilters();
+  }
+
+  function deleteResource(id) {
+    try {
+      const remaining = getSavedResources().filter((item) => item.id !== id);
+      saveResources(remaining);
+      resourceMessage.textContent = "Resource removed.";
+      renderCustomResources();
+    } catch {
+      resourceMessage.textContent = "Could not delete resource. Browser storage may be unavailable.";
+    }
+  }
+
+  function syncFormFields() {
+    const isSummary = resTypeSelect.value === "summary";
+    urlField.hidden = isSummary;
+    tagField.hidden = !isSummary;
+    resUrlInput.required = !isSummary;
+
+    if (resTypeSelect.value === "wikipedia") {
+      resTitleInput.placeholder = "e.g., Plate Tectonics — Wikipedia";
+      resUrlInput.placeholder = "https://en.wikipedia.org/wiki/...";
+    } else if (resTypeSelect.value === "youtube") {
+      resTitleInput.placeholder = "e.g., Intro to Algebra (Khan Academy)";
+      resUrlInput.placeholder = "https://www.youtube.com/watch?v=...";
+    } else {
+      resTitleInput.placeholder = "e.g., Key Formulas for Triangles";
+    }
+  }
+
+  function setPanelOpen(open) {
+    addPanel.classList.toggle("hidden", !open);
+    toggleAddBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      resourceMessage.textContent = "";
+      resTitleInput.focus();
+    }
+  }
+
+  toggleAddBtn.addEventListener("click", () => {
+    setPanelOpen(addPanel.classList.contains("hidden"));
+  });
+
+  cancelAddBtn.addEventListener("click", () => {
+    setPanelOpen(false);
+  });
+
+  resTypeSelect.addEventListener("change", syncFormFields);
+
+  resourceForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const subject = document.getElementById("res-subject").value;
+    const type = resTypeSelect.value;
+    const tag = document.getElementById("res-tag").value;
+    const title = resTitleInput.value.trim();
+    const url = resUrlInput.value.trim();
+    const description = resDescInput.value.trim();
+
+    if (!title || !description) {
+      resourceMessage.textContent = "Please enter both a title and a description.";
+      return;
+    }
+
+    if (type !== "summary") {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+          resourceMessage.textContent = "Please enter a valid http:// or https:// URL.";
+          return;
+        }
+      } catch {
+        resourceMessage.textContent = "Please enter a valid link URL (starting with https://).";
+        return;
+      }
+    }
+
+    const newItem = {
+      id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
+      subject,
+      type,
+      tag: type === "summary" ? tag : "",
+      title,
+      url: type === "summary" ? "" : url,
+      description
+    };
+
+    try {
+      const items = getSavedResources();
+      items.push(newItem);
+      saveResources(items);
+      resourceForm.reset();
+      syncFormFields();
+      resourceMessage.textContent = `Added "${title}" to ${subject}!`;
+      renderCustomResources();
+    } catch {
+      resourceMessage.textContent = "Could not save resource. Browser storage may be unavailable.";
+    }
+  });
+
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    subjectCards.forEach((card) => {
+      const subject = card.dataset.subject;
+      const matchesSubject = activeSubject === "all" || subject === activeSubject;
+      const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+      const show = matchesSubject && matchesSearch;
+
+      card.classList.toggle("hidden", !show);
+      if (show) visibleCount += 1;
+    });
+
+    emptyState.classList.toggle("hidden", visibleCount > 0);
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSubject = btn.dataset.subject;
+      tabButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle("active", isSelected);
+        b.setAttribute("aria-selected", String(isSelected));
+      });
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+
+  syncFormFields();
+  renderCustomResources();
+</script>
+</body>
+</html>

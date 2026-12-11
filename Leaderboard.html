@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaderboard | Quizlify</title>
+<meta name="description" content="See the top quiz players and every player's marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('quizlify-theme'),c=localStorage.getItem('quizlify-accent')}catch(e){}var d=document.documentElement;d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.accent=c||'orange'</script><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<style>
+.lb-page{padding:54px 0 80px}.lb-hero{text-align:center;margin:0 auto 34px;max-width:760px}.lb-kicker{font:800 .78rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}.lb-hero h1{font:800 clamp(2.5rem,7vw,5rem)/.98 var(--head);letter-spacing:-.055em;margin:10px 0}.lb-hero p{color:var(--mut);font-size:1.08rem}
+.lb-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end;max-width:900px;margin:0 auto 30px}.lb-person,.lb-panel{border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);box-shadow:6px 6px 0 var(--fg)}.lb-person{text-align:center;padding:25px 15px}.lb-person.first{padding:34px 15px;border-color:var(--orange);transform:translateY(-10px);background:var(--tint);box-shadow:6px 6px 0 var(--orange)}.lb-medal{font-size:2rem}.lb-rank{font:800 .75rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:7px}.lb-person h2{font:800 1.2rem var(--head);margin:7px 0;overflow-wrap:anywhere}.lb-points{font:800 1.5rem var(--head)}.lb-percent{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:99px;background:var(--tint);font-weight:800}
+.lb-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:22px}.lb-panel{padding:25px;min-width:0}.lb-panel h2{font:800 1.5rem var(--head);margin:0 0 5px}.lb-sub{color:var(--mut);margin:0 0 20px}.lb-wrap{overflow-x:auto;border:2px solid var(--fg);border-radius:var(--r);background:var(--bg)}.lb-table{width:100%;min-width:540px;border-collapse:collapse}.lb-table th,.lb-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}.lb-table th{font:800 .82rem var(--head);color:var(--mut);background:var(--tint);text-transform:uppercase;letter-spacing:.06em}.lb-table tbody tr:last-child td{border-bottom:0}.lb-table tbody tr:hover{background:var(--tint)}.lb-rk{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 7px;border-radius:99px;background:var(--tint);font-weight:800}.lb-rk.top{background:var(--orange);color:var(--on-accent)}.lb-empty{padding:25px;text-align:center;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut)}.lb-score-layout{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;min-height:230px}.lb-pie{position:relative;display:grid;place-items:center;width:180px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--orange) var(--score),var(--tint) 0);border:2px solid var(--fg)}.lb-pie:before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--bg)}.lb-pie-center{position:relative;text-align:center}.lb-pie-center strong{display:block;font:800 2rem var(--head)}.lb-pie-center span{font-size:.75rem;color:var(--mut);font-weight:800}.lb-score-meta strong{display:block;font:800 1.6rem var(--head)}.lb-score-meta span{color:var(--mut)}.lb-legend{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.86rem;color:var(--mut)}.lb-dot{width:10px;height:10px;border-radius:50%;background:var(--orange)}.lb-dot.rest{background:var(--tint);border:1px solid var(--line)}.lb-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}.lb-search{width:min(100%,300px);padding:11px 14px;border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);color:var(--fg);font:700 1rem var(--body)}.lb-count{font-weight:800;color:var(--mut);font-size:.9rem}.lb-actions{display:flex;justify-content:center;margin-top:24px}.lb-actions .btn{cursor:pointer}
+.prof.has-user{display:inline-flex;align-items:center;gap:8px;padding-inline:10px;width:auto;border-radius:999px}
+.prof-label{font-size:12px;font-weight:800;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{align-items:center;gap:12px}
+.av{display:inline-grid;place-items:center;font-weight:800;text-transform:uppercase}
+.at{display:flex;flex-direction:column;gap:2px;min-width:0}
+.un-row{display:flex;align-items:center;gap:6px}
+.role-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--accent,#F97316) 18%,transparent);color:var(--accent,#F97316)}
+.meta-line{font-size:11px;opacity:.72;margin-top:2px}
+.acc-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;cursor:pointer;gap:8px}
+.acc-item:hover{background:rgba(127,127,127,.1)}
+.acc-item.active{border-color:var(--accent,#F97316);background:rgba(249,115,22,.08)}
+.acc-info{display:flex;flex-direction:column;min-width:0}
+.acc-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-mail{font-size:11px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.lb-grid{grid-template-columns:1fr}.lb-podium{gap:10px}.lb-person{padding:20px 8px}.lb-person h2{font-size:1rem}.lb-person.first{padding:25px 8px}}@media(max-width:480px){.lb-page{padding:35px 0 55px}.lb-podium{grid-template-columns:1fr;max-width:360px;align-items:stretch}.lb-person,.lb-person.first{transform:none}.lb-panel{padding:17px}.lb-score-layout{min-height:0;padding:10px 0}}
+</style></head><body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html#top" aria-label="Quizlify home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="ac"/><path d="M9 17l5 5 9-11" fill="none" class="ck" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Quizlify</span>
+    </a>
+  </div>
+
+  <div class="nav">
+    <button class="hb" id="hb" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a class="nl" href="index.html#top">Home</a></li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-t">Teachers <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-t">
+          <li><a href="Teacher question.html" data-teacher-only="true">Questions</a></li>
+          <li><a href="Test score.html" data-teacher-only="true">Test Scores</a></li>
+          <li><a href="teacher_resources_quizlify.html" data-teacher-only="true">Resources</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-s">Students <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-s">
+          <li><a href="Questions.html">Test</a></li>
+          <li><a href="Practice.html">Practice</a></li>
+          <li><a href="Results.html">Results</a></li>
+        </ul>
+      </li>
+      <li><a class="nl" href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <div class="tools">
+      <button class="theme" id="theme" aria-label="Switch to dark mode">
+        <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+      </button>
+      <div class="pwrap" id="pwrap">
+        <button class="prof" id="profBtn" type="button" aria-label="Profile and accounts" aria-haspopup="true" aria-expanded="false" aria-controls="pp">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <span class="prof-label" id="profLabel" hidden></span>
+        </button>
+        <div class="pp" id="pp" role="group" aria-label="Profile">
+          <div class="who">
+            <span class="av" id="av">G</span>
+            <div class="at">
+              <div class="un-row">
+                <span class="un" id="un">Guest</span>
+                <span class="role-badge" id="roleBadge">GUEST</span>
+              </div>
+              <span class="em" id="em">Not signed in</span>
+              <span class="meta-line" id="accMeta"></span>
+            </div>
+          </div>
+          <h2 class="ph">Accounts</h2>
+          <ul id="accList"></ul>
+          <p class="em pad" id="noAcc" hidden>No saved accounts yet.</p>
+          <button class="pi" id="addBtn" type="button" aria-expanded="false" aria-controls="addForm">Add account</button>
+          <form class="aform" id="addForm" hidden novalidate autocomplete="off">
+            <label class="fld" for="fn">Username<input id="fn" name="username" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="fld" for="fe">Gmail or email<input id="fe" name="email" type="email" maxlength="80" autocomplete="off" inputmode="email"></label>
+            <p class="err" id="err" role="alert"></p>
+            <div class="row"><button class="btn" type="submit">Add account</button><button class="btn2" type="button" id="cancel">Cancel</button></div>
+          </form>
+          <button class="pi" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings <svg class="ic chev"><use href="#i-chev"/></svg></button>
+          <div id="setBox" hidden><p class="ph">Colour theme</p><div class="sw"><button class="swb" type="button" data-c="orange" aria-pressed="false"><span class="dot" style="background:#F97316;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Orange</button><button class="swb" type="button" data-c="purple" aria-pressed="false"><span class="dot" style="background:#7C3AED;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Purple</button><button class="swb" type="button" data-c="blue" aria-pressed="false"><span class="dot" style="background:#2563EB;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Blue</button><button class="swb" type="button" data-c="red" aria-pressed="false"><span class="dot" style="background:#DC2626;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Red</button><button class="swb" type="button" data-c="yellow" aria-pressed="false"><span class="dot" style="background:#EAB308;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Yellow</button><button class="swb" type="button" data-c="green" aria-pressed="false"><span class="dot" style="background:#15803D;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Green</button></div></div>
+          <button class="pi out" id="outBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" class="lb-page"><div class="wrap"><section class="lb-hero"><p class="lb-kicker">THE QUIZLYF SCOREBOARD</p><h1>Leaderboard <span class="mk">🏆</span></h1><p>Every player. Every mark. A little friendly competition.</p></section>
+<section class="lb-podium" id="podium" aria-label="Top three players"></section>
+<div class="lb-grid"><section class="lb-panel"><h2>All players</h2><p class="lb-sub">Each player appears once, ranked by their best percentage.</p><div class="lb-tools"><input class="lb-search" id="search" type="search" placeholder="Search players…" aria-label="Search players"><span class="lb-count" id="count"></span></div><div id="ranking" class="lb-empty">No scores yet. Finish a quiz to appear here!</div></section>
+<section class="lb-panel"><h2>Your marks</h2><p class="lb-sub">Your most recently completed quiz.</p><div id="your-score" class="lb-empty">Your score will appear here after you finish a quiz.</div></section></div><div class="lb-actions"><button class="btn" id="refresh" type="button">Refresh leaderboard</button></div></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const DEFAULT_LOGIN_PAGE = 'login.html';
+  const PIN_STORAGE_KEY = 'quizlify-teacher-pin';
+  const els = {
+    un: document.getElementById('un'),
+    em: document.getElementById('em'),
+    av: document.getElementById('av'),
+    profBtn: document.getElementById('profBtn'),
+    profLabel: document.getElementById('profLabel'),
+    roleBadge: document.getElementById('roleBadge'),
+    accMeta: document.getElementById('accMeta'),
+    accList: document.getElementById('accList'),
+    noAcc: document.getElementById('noAcc'),
+    outBtn: document.getElementById('outBtn'),
+    addForm: document.getElementById('addForm'),
+    pp: document.getElementById('pp'),
+    toast: document.getElementById('toast')
+  };
+  let syncing = false;
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    setTimeout(() => els.toast.classList.remove('show'), 2800);
+  }
+  function readJson(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) ?? fallback) : fallback; }
+    catch (_) { return fallback; }
+  }
+  function isDemoPlaceholder(u) {
+    if (!u) return true;
+    const name = String(u.username || '').trim().toLowerCase();
+    const email = String(u.email || '').trim().toLowerCase();
+    return (name === 'demo user' || name === 'guest' || name === 'demo') &&
+      (!email || email === 'demo@example.com' || email === 'example@gmail.com');
+  }
+  function cleanEmail(email) {
+    const val = String(email || '').trim();
+    return (!val || val.toLowerCase().endsWith('@quizlify.app')) ? '' : val;
+  }
+  function getAccounts() {
+    const list = readJson('quizlify-accounts', []);
+    if (!Array.isArray(list)) return [];
+    return list.filter(a => a && (a.username || a.email) && !isDemoPlaceholder(a)).map(a => ({ ...a, email: cleanEmail(a.email) }));
+  }
+  function getActiveUser() {
+    const u = readJson('quizlify-user', null);
+    if (u && (u.username || u.email) && !isDemoPlaceholder(u)) return { ...u, email: cleanEmail(u.email) };
+    return null;
+  }
+  function isTeacherUser(user) {
+    return Boolean(user && String(user.role || '').toLowerCase() === 'teacher');
+  }
+  function renderAccountUI() {
+    if (syncing) return;
+    syncing = true;
+    try {
+      const user = getActiveUser();
+      const accounts = getAccounts();
+      const isTeacher = isTeacherUser(user);
+      if (user) {
+        const displayName = (user.username || (user.email ? user.email.split('@')[0] : 'User')).trim();
+        const displayEmail = cleanEmail(user.email);
+        const roleLabel = isTeacher ? 'TEACHER' : 'STUDENT';
+        const initials = displayName.slice(0, 2).toUpperCase();
+        if (els.un) els.un.textContent = displayName;
+        if (els.em) { els.em.hidden = !displayEmail; els.em.textContent = displayEmail; }
+        if (els.av) els.av.textContent = initials;
+        if (els.roleBadge) els.roleBadge.textContent = roleLabel;
+        if (els.profBtn) { els.profBtn.classList.add('has-user'); els.profBtn.setAttribute('aria-label', `Account: ${displayName}`); }
+        if (els.profLabel) { els.profLabel.textContent = displayName; els.profLabel.hidden = false; }
+        if (els.accMeta) els.accMeta.textContent = displayEmail ? 'Signed in account' : 'Signed in with username';
+        if (els.outBtn) els.outBtn.textContent = 'Log out';
+      } else {
+        if (els.un) els.un.textContent = 'Guest';
+        if (els.em) { els.em.hidden = false; els.em.textContent = 'Not signed in'; }
+        if (els.av) els.av.textContent = 'G';
+        if (els.roleBadge) els.roleBadge.textContent = 'GUEST';
+        if (els.profBtn) { els.profBtn.classList.remove('has-user'); els.profBtn.setAttribute('aria-label', 'Profile and accounts'); }
+        if (els.profLabel) { els.profLabel.textContent = ''; els.profLabel.hidden = true; }
+        if (els.accMeta) els.accMeta.textContent = 'Sign in to save progress';
+        if (els.outBtn) els.outBtn.textContent = 'Sign in';
+      }
+      if (els.accList) {
+        els.accList.innerHTML = '';
+        if (accounts.length === 0) {
+          if (els.noAcc) els.noAcc.hidden = false;
+        } else {
+          if (els.noAcc) els.noAcc.hidden = true;
+          accounts.forEach(acc => {
+            const li = document.createElement('li');
+            const isCurrent = Boolean(user && ((acc.email && user.email && acc.email.toLowerCase() === user.email.toLowerCase()) || (!acc.email && !user.email && acc.username.toLowerCase() === user.username.toLowerCase())));
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `acc-item ${isCurrent ? 'active' : ''}`;
+            btn.innerHTML = `<span class="acc-info"><span class="acc-name">${acc.username} (${acc.role || 'student'})</span>${acc.email ? `<span class="acc-mail">${acc.email}</span>` : ''}</span>${isCurrent ? '<span class="role-badge">Active</span>' : ''}`;
+            btn.addEventListener('click', () => {
+              const { password, ...sessionAcc } = acc;
+              localStorage.setItem('quizlify-user', JSON.stringify(sessionAcc));
+              renderAccountUI();
+            });
+            li.appendChild(btn);
+            els.accList.appendChild(li);
+          });
+        }
+      }
+    } finally { syncing = false; }
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-teacher-only="true"]');
+    if (!link) return;
+    if (!isTeacherUser(getActiveUser())) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showToast('Teacher access required: sign in with the 6-digit teacher PIN.');
+    }
+  }, true);
+  const observer = new MutationObserver(() => {
+    const curUn = (els.un?.textContent || '').trim().toLowerCase();
+    const curEm = (els.em?.textContent || '').trim().toLowerCase();
+    const active = getActiveUser();
+    if ((active && (curUn === 'demo user' || curEm === 'demo@example.com' || curEm === 'example@gmail.com' || curEm.endsWith('@quizlify.app') || curUn !== (active.username || '').trim().toLowerCase())) || (!active && (curUn === 'demo user' || curEm === 'demo@example.com'))) {
+      renderAccountUI();
+    }
+  });
+  [els.un, els.em, els.av].forEach(el => { if (el) observer.observe(el, { childList: true, characterData: true, subtree: true }); });
+  if (els.addForm) {
+    els.addForm.addEventListener('submit', e => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const fn = document.getElementById('fn').value.trim();
+      const fe = document.getElementById('fe').value.trim();
+      const err = document.getElementById('err');
+      if (!fn || (fe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe))) { if (err) err.textContent = 'Enter a valid username and email.'; return; }
+      if (err) err.textContent = '';
+      const newAcc = { id: (fe || fn).toLowerCase(), username: fn, email: fe || '', password: '', role: 'student', signedInAt: new Date().toISOString() };
+      const accounts = getAccounts().filter(a => a.id !== newAcc.id);
+      accounts.unshift(newAcc);
+      localStorage.setItem('quizlify-accounts', JSON.stringify(accounts));
+      const { password, ...sessionAcc } = newAcc;
+      localStorage.setItem('quizlify-user', JSON.stringify(sessionAcc));
+      els.addForm.reset(); els.addForm.hidden = true;
+      renderAccountUI();
+    }, true);
+  }
+  if (els.outBtn) {
+    els.outBtn.addEventListener('click', e => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const active = getActiveUser();
+      const loginUrl = localStorage.getItem('quizlify-login-url') || DEFAULT_LOGIN_PAGE;
+      if (active) {
+        const remaining = getAccounts().filter(a => (active.id && a.id) ? a.id !== active.id : a.username.toLowerCase() !== active.username.toLowerCase());
+        if (remaining.length > 0) localStorage.setItem('quizlify-accounts', JSON.stringify(remaining));
+        else localStorage.removeItem('quizlify-accounts');
+      } else { localStorage.removeItem('quizlify-accounts'); }
+      Object.keys(localStorage).forEach(key => {
+        if (!['quizlify-theme', 'quizlify-accent', 'quizlify-accounts', PIN_STORAGE_KEY, 'quizlify-login-url'].includes(key)) localStorage.removeItem(key);
+      });
+      sessionStorage.clear();
+      renderAccountUI();
+      showToast('Logged out successfully.');
+      setTimeout(() => { window.location.href = loginUrl; }, 250);
+    }, true);
+  }
+  document.addEventListener('DOMContentLoaded', () => { renderAccountUI(); setTimeout(renderAccountUI, 0); setTimeout(renderAccountUI, 150); });
+})();
+
+const $=id=>document.getElementById(id),pct=e=>Math.round(Number(e.score)/Number(e.total)*100);
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch{return fallback}}
+function valid(e){return e&&typeof e.name==="string"&&Number.isFinite(+e.score)&&Number.isFinite(+e.total)&&+e.total>0}
+let allScores=[];
+function render(){const saved=read("quickQuizLeaderboard",[]);const attempts=(Array.isArray(saved)?saved:[]).filter(valid),bestByPlayer=new Map();attempts.forEach(e=>{const key=e.name.trim().toLocaleLowerCase(),old=bestByPlayer.get(key);if(!old||pct(e)>pct(old)||(pct(e)===pct(old)&&Number(e.score)>Number(old.score)))bestByPlayer.set(key,e)});allScores=Array.from(bestByPlayer.values()).sort((a,b)=>pct(b)-pct(a)||Number(b.score)-Number(a.score));renderPodium();renderTable();renderMine()}
+function renderPodium(){const top=allScores.slice(0,3),host=$("podium");host.replaceChildren();[{e:top[1],medal:"🥈",rank:"2nd place",cls:"second"},{e:top[0],medal:"🥇",rank:"1st place",cls:"first"},{e:top[2],medal:"🥉",rank:"3rd place",cls:"third"}].forEach(x=>{const c=document.createElement("article");c.className="lb-person "+x.cls;const m=document.createElement("div");m.className="lb-medal";m.textContent=x.medal;const r=document.createElement("div");r.className="lb-rank";r.textContent=x.rank;const n=document.createElement("h2");n.textContent=x.e?x.e.name:"Waiting for a player";const p=document.createElement("div");p.className="lb-points";p.textContent=x.e?`${x.e.score} / ${x.e.total}`:"–";c.append(m,r,n,p);if(x.e){const b=document.createElement("span");b.className="lb-percent";b.textContent=pct(x.e)+"%";c.append(b)}host.append(c)})}
+function renderTable(){const host=$("ranking"),query=$("search").value.trim().toLowerCase(),filtered=allScores.filter(e=>e.name.toLowerCase().includes(query));$("count").textContent=`${filtered.length} of ${allScores.length} players`;host.replaceChildren();if(!filtered.length){host.className="lb-empty";host.textContent=allScores.length?"No players match that search.":"No scores yet. Finish a quiz to appear here!";return}host.className="lb-wrap";const table=document.createElement("table");table.className="lb-table";table.innerHTML="<thead><tr><th>Rank</th><th>Player</th><th>Marks</th><th>Score</th><th>Quiz</th></tr></thead>";const body=document.createElement("tbody");filtered.forEach(e=>{const rank=allScores.indexOf(e)+1,tr=document.createElement("tr"),values=[String(rank),e.name,`${e.score}/${e.total}`,pct(e)+"%",[e.genre,e.difficulty].filter(Boolean).join(" · ")||"Quiz"];values.forEach((v,i)=>{const td=document.createElement("td");if(i===0){const badge=document.createElement("span");badge.className="lb-rk"+(rank<=3?" top":"");badge.textContent=v;td.append(badge)}else td.textContent=v;tr.append(td)});body.append(tr)});table.append(body);host.append(table)}
+function renderMine(){const host=$("your-score"),latest=read("quickQuizLatestScore",null);host.replaceChildren();if(!valid(latest)){host.className="lb-empty";host.textContent="Your score will appear here after you finish a quiz.";return}host.className="";const percent=pct(latest),layout=document.createElement("div");layout.className="lb-score-layout";const pie=document.createElement("div");pie.className="lb-pie";pie.style.setProperty("--score",percent+"%");pie.setAttribute("role","img");pie.setAttribute("aria-label",`${percent}% correct, ${100-percent}% remaining`);const center=document.createElement("div");center.className="lb-pie-center";const val=document.createElement("strong");val.textContent=percent+"%";const label=document.createElement("span");label.textContent="YOUR SCORE";center.append(val,label);pie.append(center);const meta=document.createElement("div");meta.className="lb-score-meta";const marks=document.createElement("strong");marks.textContent=`${latest.score} / ${latest.total}`;const detail=document.createElement("span");detail.textContent="marks earned";meta.append(marks,detail);[["Correct answers","lb-dot"],["Remaining marks","lb-dot rest"]].forEach(([txt,cls])=>{const l=document.createElement("div");l.className="lb-legend";const d=document.createElement("i");d.className=cls;l.append(d,document.createTextNode(txt));meta.append(l)});layout.append(pie,meta);host.append(layout);const extra=document.createElement("p");extra.className="lb-sub";extra.style.margin="18px 0 0";extra.textContent=[latest.genre,latest.difficulty,latest.date].filter(Boolean).join(" · ");host.append(extra)}
+$("search").addEventListener("input",renderTable);$("refresh").addEventListener("click",render);window.addEventListener("storage",render);window.addEventListener("pageshow",render);render();
+</script></body></html>

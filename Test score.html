@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Scores | Quizlify</title>
+<meta name="description" content="View student attempt counts, marks, and class performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('quizlify-theme'),c=localStorage.getItem('quizlify-accent')}catch(e){}var d=document.documentElement;d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.accent=c||'orange'</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+.ts-page{padding:48px 0 80px}
+.ts-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.ts-kicker{font:800 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 6px}
+.ts-head h1{font:800 clamp(2.1rem,5vw,3.6rem)/1.02 var(--head);letter-spacing:-.04em;margin:0}
+.ts-sub{color:var(--mut);margin:8px 0 0}
+.ts-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ts-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.ts-stat{border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);padding:18px 20px;box-shadow:5px 5px 0 var(--fg)}
+.ts-stat-label{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 6px}
+.ts-stat-val{font:800 clamp(1.5rem,3vw,2.2rem)/1.1 var(--head);margin:0}
+.ts-stat-hint{font-size:.82rem;color:var(--mut);margin:6px 0 0}
+.ts-panel{border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);padding:24px;box-shadow:6px 6px 0 var(--fg)}
+.ts-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ts-filters{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.ts-input,.ts-select{min-height:44px;padding:8px 12px;border:2px solid var(--fg);border-radius:12px;background:var(--bg);color:var(--fg);font:700 .95rem var(--body)}
+.ts-input{min-width:210px;flex:1;max-width:300px}
+.ts-meta{font-weight:800;color:var(--mut);font-size:.9rem}
+.ts-wrap{overflow-x:auto;border:2px solid var(--fg);border-radius:var(--r);background:var(--bg)}
+.ts-table{width:100%;min-width:680px;border-collapse:collapse}
+.ts-table th,.ts-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.ts-table th{font:800 .8rem var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--tint)}
+.ts-table tbody tr:last-child td{border-bottom:0}
+.ts-table tbody tr:hover{background:var(--tint)}
+.ts-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--tint)}
+.ts-pill.pass{background:#dcfce7;color:#166534}
+.ts-pill.fail{background:#fee2e2;color:#991b1b}
+.ts-empty,.ts-gate{padding:36px 20px;text-align:center;border:2px dashed var(--line);border-radius:var(--r)}
+.ts-gate h2{font:800 1.6rem var(--head);margin:0 0 8px}
+.ts-gate p{color:var(--mut);max-width:460px;margin:0 auto 18px}
+@media(max-width:900px){.ts-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ts-stats{grid-template-columns:1fr}.ts-panel{padding:16px}}
+
+.prof.has-user{display:inline-flex;align-items:center;gap:8px;padding-inline:10px;width:auto;border-radius:999px}
+.prof-label{font-size:12px;font-weight:800;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{align-items:center;gap:12px}
+.av{display:inline-grid;place-items:center;font-weight:800;text-transform:uppercase}
+.at{display:flex;flex-direction:column;gap:2px;min-width:0}
+.un-row{display:flex;align-items:center;gap:6px}
+.role-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--accent,#F97316) 18%,transparent);color:var(--accent,#F97316)}
+.meta-line{font-size:11px;opacity:.72;margin-top:2px}
+.acc-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;cursor:pointer;gap:8px}
+.acc-item:hover{background:rgba(127,127,127,.1)}
+.acc-item.active{border-color:var(--accent,#F97316);background:rgba(249,115,22,.08)}
+.acc-info{display:flex;flex-direction:column;min-width:0}
+.acc-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-mail{font-size:11px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin-box{padding:10px;border-radius:10px;background:rgba(127,127,127,.08);margin:4px 0 8px}
+.pin-current{font-size:11px;margin:0 0 8px;opacity:.85}
+.pin-input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit;font-size:13px;letter-spacing:4px;font-weight:700}
+.pin-msg{font-size:11px;margin:6px 0 0;min-height:14px}
+.pin-msg.err{color:#f87171}
+.pin-msg.ok{color:#4ade80}
+.teacher-locked{opacity:.55}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html#top" aria-label="Quizlify home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="ac"/><path d="M9 17l5 5 9-11" fill="none" class="ck" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Quizlify</span>
+    </a>
+  </div>
+
+  <div class="nav">
+    <button class="hb" id="hb" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a class="nl" href="index.html#top">Home</a></li>
+      <li class="dd" id="teacherDd">
+        <button class="nl dd-btn" id="teacherDdBtn" aria-expanded="false" aria-controls="dd-t" data-teacher-only="true">Teachers <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-t">
+          <li><a href="Teacher question.html" data-teacher-only="true">Questions</a></li>
+          <li><a href="Test score.html" data-teacher-only="true">Test Scores</a></li>
+          <li><a href="teacher_resources_quizlify.html" data-teacher-only="true">Resources</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-s">Students <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-s">
+          <li><a href="Questions.html">Test</a></li>
+          <li><a href="Questions.html">Practice</a></li>
+          <li><a href="leaderboard.html">Results</a></li>
+        </ul>
+      </li>
+      <li><a class="nl" href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <div class="tools">
+      <button class="theme" id="theme" aria-label="Switch to dark mode">
+        <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+      </button>
+      <div class="pwrap" id="pwrap">
+        <button class="prof" id="profBtn" type="button" aria-label="Profile and accounts" aria-haspopup="true" aria-expanded="false" aria-controls="pp">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <span class="prof-label" id="profLabel" hidden></span>
+        </button>
+        <div class="pp" id="pp" role="group" aria-label="Profile">
+          <div class="who">
+            <span class="av" id="av">G</span>
+            <div class="at">
+              <div class="un-row">
+                <span class="un" id="un">Guest</span>
+                <span class="role-badge" id="roleBadge">Guest</span>
+              </div>
+              <span class="em" id="em">Not signed in</span>
+              <span class="meta-line" id="accMeta"></span>
+            </div>
+          </div>
+          <h2 class="ph">Accounts</h2>
+          <ul id="accList"></ul>
+          <p class="em pad" id="noAcc" hidden>No accounts yet.</p>
+          <button class="pi" id="addBtn" type="button" aria-expanded="false" aria-controls="addForm">Add account</button>
+          <form class="aform" id="addForm" hidden novalidate autocomplete="off">
+            <label class="fld" for="fn">Username<input id="fn" name="username" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="fld" for="fe">Gmail or email<input id="fe" name="email" type="email" maxlength="80" autocomplete="off" inputmode="email"></label>
+            <p class="err" id="err" role="alert"></p>
+            <div class="row"><button class="btn" type="submit">Add account</button><button class="btn2" type="button" id="cancel">Cancel</button></div>
+          </form>
+          <button class="pi" id="teacherPinBtn" type="button" aria-expanded="false" aria-controls="teacherPinBox" hidden>Teacher code</button>
+          <form class="pin-box" id="teacherPinBox" hidden novalidate>
+            <p class="pin-current">Shared Teacher PIN: <strong id="currentPinDisplay">111111</strong></p>
+            <label class="fld" for="newTeacherPinInput">New 6-digit PIN
+              <input id="newTeacherPinInput" class="pin-input" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="6 digits">
+            </label>
+            <div class="row" style="margin-top:8px">
+              <button class="btn" type="submit">Update PIN</button>
+              <button class="btn2" type="button" id="cancelPinBtn">Cancel</button>
+            </div>
+            <p class="pin-msg" id="pinMsg" role="status"></p>
+          </form>
+          <button class="pi" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings <svg class="ic chev"><use href="#i-chev"/></svg></button>
+          <div id="setBox" hidden><p class="ph">Colour theme</p><div class="sw"><button class="swb" type="button" data-c="orange" aria-pressed="false"><span class="dot" style="background:#F97316;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Orange</button><button class="swb" type="button" data-c="purple" aria-pressed="false"><span class="dot" style="background:#7C3AED;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Purple</button><button class="swb" type="button" data-c="blue" aria-pressed="false"><span class="dot" style="background:#2563EB;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Blue</button><button class="swb" type="button" data-c="red" aria-pressed="false"><span class="dot" style="background:#DC2626;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Red</button><button class="swb" type="button" data-c="yellow" aria-pressed="false"><span class="dot" style="background:#EAB308;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Yellow</button><button class="swb" type="button" data-c="green" aria-pressed="false"><span class="dot" style="background:#15803D;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Green</button></div></div>
+          <button class="pi out" id="outBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="ts-page">
+  <div class="wrap">
+    <div id="teacherGate" class="ts-gate" hidden>
+      <h2>Teacher access required</h2>
+      <p>Only users signed in with the shared 6-digit teacher PIN can view student test scores.</p>
+      <a class="btn" href="login.html">Sign in with Teacher PIN</a>
+    </div>
+
+    <div id="scoresApp" hidden>
+      <div class="ts-head">
+        <div>
+          <p class="ts-kicker">Teacher gradebook</p>
+          <h1>Test Scores</h1>
+          <p class="ts-sub">Review how many students attempted each test, check individual marks, and export results.</p>
+        </div>
+        <div class="ts-actions">
+          <button class="btn" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn2" id="seedSampleBtn" type="button">Load sample scores</button>
+          <button class="btn2" id="clearScoresBtn" type="button">Clear scores</button>
+        </div>
+      </div>
+
+      <section class="ts-stats" aria-label="Test summary">
+        <article class="ts-stat">
+          <p class="ts-stat-label">Students Attempted</p>
+          <p class="ts-stat-val" id="statUniqueStudents">0</p>
+          <p class="ts-stat-hint" id="statTotalAttempts">0 total attempts</p>
+        </article>
+        <article class="ts-stat">
+          <p class="ts-stat-label">Class Average</p>
+          <p class="ts-stat-val" id="statAvg">0%</p>
+          <p class="ts-stat-hint" id="statAvgMarks">0 / 0 avg marks</p>
+        </article>
+        <article class="ts-stat">
+          <p class="ts-stat-label">Highest Score</p>
+          <p class="ts-stat-val" id="statHigh">–</p>
+          <p class="ts-stat-hint" id="statHighStudent">No attempts yet</p>
+        </article>
+        <article class="ts-stat">
+          <p class="ts-stat-label">Pass Rate (≥ 60%)</p>
+          <p class="ts-stat-val" id="statPass">0%</p>
+          <p class="ts-stat-hint" id="statPassCount">0 of 0 passed</p>
+        </article>
+      </section>
+
+      <section class="ts-panel">
+        <div class="ts-toolbar">
+          <div class="ts-filters">
+            <input class="ts-input" id="tsSearch" type="search" placeholder="Search student name…" aria-label="Search student name">
+            <select class="ts-select" id="tsGenre" aria-label="Filter by genre">
+              <option value="ALL">All genres</option>
+              <option value="Random">Random</option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Science">Science</option>
+              <option value="Maths">Maths</option>
+            </select>
+            <select class="ts-select" id="tsSort" aria-label="Sort scores">
+              <option value="score-desc">Highest score first</option>
+              <option value="score-asc">Lowest score first</option>
+              <option value="name-asc">Student name (A–Z)</option>
+            </select>
+          </div>
+          <span class="ts-meta" id="tsShownCount">0 rows</span>
+        </div>
+
+        <div id="tsTableHost" class="ts-empty">No student test scores recorded yet.</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const DEFAULT_LOGIN_PAGE = 'login.html';
+  const DEFAULT_TEACHER_PIN = '111111';
+  const PIN_STORAGE_KEY = 'quizlify-teacher-pin';
+  const SCORES_KEY = 'quickQuizLeaderboard';
+
+  const els = {
+    un: document.getElementById('un'),
+    em: document.getElementById('em'),
+    av: document.getElementById('av'),
+    profBtn: document.getElementById('profBtn'),
+    profLabel: document.getElementById('profLabel'),
+    roleBadge: document.getElementById('roleBadge'),
+    accMeta: document.getElementById('accMeta'),
+    accList: document.getElementById('accList'),
+    noAcc: document.getElementById('noAcc'),
+    outBtn: document.getElementById('outBtn'),
+    addForm: document.getElementById('addForm'),
+    pp: document.getElementById('pp'),
+    toast: document.getElementById('toast'),
+    teacherPinBtn: document.getElementById('teacherPinBtn'),
+    teacherPinBox: document.getElementById('teacherPinBox'),
+    currentPinDisplay: document.getElementById('currentPinDisplay'),
+    newTeacherPinInput: document.getElementById('newTeacherPinInput'),
+    cancelPinBtn: document.getElementById('cancelPinBtn'),
+    pinMsg: document.getElementById('pinMsg'),
+    teacherDd: document.getElementById('teacherDd'),
+    teacherDdBtn: document.getElementById('teacherDdBtn'),
+    ddT: document.getElementById('dd-t'),
+    teacherGate: document.getElementById('teacherGate'),
+    scoresApp: document.getElementById('scoresApp')
+  };
+
+  let syncing = false;
+
+  function isSixDigitPin(val) {
+    return /^\d{6}$/.test(String(val || '').trim());
+  }
+
+  function getSharedPin() {
+    try {
+      const p = localStorage.getItem(PIN_STORAGE_KEY);
+      if (isSixDigitPin(p)) return p.trim();
+      localStorage.setItem(PIN_STORAGE_KEY, DEFAULT_TEACHER_PIN);
+      return DEFAULT_TEACHER_PIN;
+    } catch (_) {
+      return DEFAULT_TEACHER_PIN;
+    }
+  }
+
+  function setSharedPin(newPin) {
+    localStorage.setItem(PIN_STORAGE_KEY, newPin);
+    const accounts = getAccounts().map(acc =>
+      acc.role === 'teacher' ? { ...acc, teacherCode: newPin } : acc
+    );
+    localStorage.setItem('quizlify-accounts', JSON.stringify(accounts));
+    const active = getActiveUser();
+    if (active && active.role === 'teacher') {
+      localStorage.setItem('quizlify-user', JSON.stringify({ ...active, teacherCode: newPin }));
+    }
+  }
+
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2800);
+  }
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) ?? fallback) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function isDemoPlaceholder(u) {
+    if (!u) return true;
+    const name = String(u.username || '').trim().toLowerCase();
+    const email = String(u.email || '').trim().toLowerCase();
+    return (name === 'demo user' || name === 'guest' || name === 'demo') &&
+      (!email || email === 'demo@example.com' || email === 'example@gmail.com');
+  }
+
+  function cleanEmail(email) {
+    const val = String(email || '').trim();
+    return (!val || val.toLowerCase().endsWith('@quizlify.app')) ? '' : val;
+  }
+
+  function getAccounts() {
+    const list = readJson('quizlify-accounts', []);
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(a => a && (a.username || a.email) && !isDemoPlaceholder(a))
+      .map(a => ({ ...a, email: cleanEmail(a.email) }));
+  }
+
+  function getActiveUser() {
+    const u = readJson('quizlify-user', null);
+    if (u && (u.username || u.email) && !isDemoPlaceholder(u)) {
+      return { ...u, email: cleanEmail(u.email) };
+    }
+    return null;
+  }
+
+  function isTeacherUser(user) {
+    return Boolean(user && String(user.role || '').toLowerCase() === 'teacher');
+  }
+
+  function applyTeacherAccessUI(isTeacher) {
+    if (els.teacherDd) els.teacherDd.classList.toggle('teacher-locked', !isTeacher);
+    if (els.teacherDdBtn) {
+      els.teacherDdBtn.setAttribute('aria-disabled', String(!isTeacher));
+      if (!isTeacher) {
+        els.teacherDdBtn.setAttribute('aria-expanded', 'false');
+        if (els.ddT) els.ddT.classList.remove('open');
+      }
+    }
+    document.querySelectorAll('[data-teacher-only="true"]').forEach(el => {
+      if (el !== els.teacherDdBtn) el.setAttribute('aria-disabled', String(!isTeacher));
+    });
+    if (els.teacherGate) els.teacherGate.hidden = isTeacher;
+    if (els.scoresApp) els.scoresApp.hidden = !isTeacher;
+  }
+
+  function renderAccountUI() {
+    if (syncing) return;
+    syncing = true;
+    try {
+      const user = getActiveUser();
+      const accounts = getAccounts();
+      const isTeacher = isTeacherUser(user);
+      const sharedPin = getSharedPin();
+
+      applyTeacherAccessUI(isTeacher);
+      if (els.currentPinDisplay) els.currentPinDisplay.textContent = sharedPin;
+
+      if (els.teacherPinBtn) {
+        els.teacherPinBtn.hidden = !isTeacher;
+        if (!isTeacher && els.teacherPinBox) {
+          els.teacherPinBox.hidden = true;
+          els.teacherPinBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (user) {
+        const displayName = (user.username || (user.email ? user.email.split('@')[0] : 'User')).trim();
+        const displayEmail = cleanEmail(user.email);
+        const roleLabel = isTeacher ? 'TEACHER' : 'STUDENT';
+        const initials = displayName.slice(0, 2).toUpperCase();
+
+        if (els.un && els.un.textContent !== displayName) els.un.textContent = displayName;
+        if (els.em) {
+          els.em.hidden = !displayEmail;
+          els.em.textContent = displayEmail || '';
+        }
+        if (els.av && els.av.textContent !== initials) els.av.textContent = initials;
+        if (els.roleBadge && els.roleBadge.textContent !== roleLabel) els.roleBadge.textContent = roleLabel;
+        if (els.profBtn) {
+          els.profBtn.classList.add('has-user');
+          els.profBtn.setAttribute('aria-label', `Account: ${displayName}`);
+        }
+        if (els.profLabel) {
+          els.profLabel.textContent = displayName;
+          els.profLabel.hidden = false;
+        }
+        if (els.accMeta) {
+          els.accMeta.textContent = isTeacher
+            ? `Teacher PIN: ${sharedPin}`
+            : (displayEmail ? 'Signed in account' : 'Signed in with username');
+        }
+        if (els.outBtn) els.outBtn.textContent = 'Log out';
+      } else {
+        if (els.un && els.un.textContent !== 'Guest') els.un.textContent = 'Guest';
+        if (els.em) {
+          els.em.hidden = false;
+          els.em.textContent = 'Not signed in';
+        }
+        if (els.av && els.av.textContent !== 'G') els.av.textContent = 'G';
+        if (els.roleBadge && els.roleBadge.textContent !== 'GUEST') els.roleBadge.textContent = 'GUEST';
+        if (els.profBtn) {
+          els.profBtn.classList.remove('has-user');
+          els.profBtn.setAttribute('aria-label', 'Profile and accounts');
+        }
+        if (els.profLabel) {
+          els.profLabel.textContent = '';
+          els.profLabel.hidden = true;
+        }
+        if (els.accMeta) els.accMeta.textContent = 'Sign in to save progress';
+        if (els.outBtn) els.outBtn.textContent = 'Sign in';
+      }
+
+      if (els.accList) {
+        els.accList.innerHTML = '';
+        if (accounts.length === 0) {
+          if (els.noAcc) els.noAcc.hidden = false;
+        } else {
+          if (els.noAcc) els.noAcc.hidden = true;
+          accounts.forEach(acc => {
+            const li = document.createElement('li');
+            const isCurrent = Boolean(
+              user &&
+              ((acc.email && user.email && acc.email.toLowerCase() === user.email.toLowerCase()) ||
+               (!acc.email && !user.email && acc.username.toLowerCase() === user.username.toLowerCase()))
+            );
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `acc-item ${isCurrent ? 'active' : ''}`;
+            btn.innerHTML = `
+              <span class="acc-info">
+                <span class="acc-name">${acc.username} (${acc.role || 'student'})</span>
+                ${acc.email ? `<span class="acc-mail">${acc.email}</span>` : ''}
+              </span>
+              ${isCurrent ? '<span class="role-badge">Active</span>' : ''}
+            `;
+            btn.addEventListener('click', () => {
+              const { password, ...sessionAcc } = acc;
+              if (sessionAcc.role === 'teacher') sessionAcc.teacherCode = getSharedPin();
+              localStorage.setItem('quizlify-user', JSON.stringify(sessionAcc));
+              renderAccountUI();
+              renderScoresDashboard();
+            });
+            li.appendChild(btn);
+            els.accList.appendChild(li);
+          });
+        }
+      }
+    } finally {
+      syncing = false;
+    }
+  }
+
+  if (els.teacherPinBtn && els.teacherPinBox) {
+    els.teacherPinBtn.addEventListener('click', () => {
+      if (!isTeacherUser(getActiveUser())) { showToast('Teacher access required.'); return; }
+      const nextOpen = els.teacherPinBox.hidden;
+      els.teacherPinBox.hidden = !nextOpen;
+      els.teacherPinBtn.setAttribute('aria-expanded', String(nextOpen));
+      if (els.pinMsg) { els.pinMsg.textContent = ''; els.pinMsg.className = 'pin-msg'; }
+      if (nextOpen && els.newTeacherPinInput) { els.newTeacherPinInput.value = ''; els.newTeacherPinInput.focus(); }
+    });
+  }
+
+  if (els.newTeacherPinInput) {
+    els.newTeacherPinInput.addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    });
+  }
+
+  if (els.cancelPinBtn && els.teacherPinBox && els.teacherPinBtn) {
+    els.cancelPinBtn.addEventListener('click', () => {
+      els.teacherPinBox.hidden = true;
+      els.teacherPinBtn.setAttribute('aria-expanded', 'false');
+      if (els.pinMsg) els.pinMsg.textContent = '';
+    });
+  }
+
+  if (els.teacherPinBox) {
+    els.teacherPinBox.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isTeacherUser(getActiveUser())) { showToast('Teacher access required.'); return; }
+      const pinVal = (els.newTeacherPinInput?.value || '').trim();
+      if (!isSixDigitPin(pinVal)) {
+        if (els.pinMsg) { els.pinMsg.textContent = 'Enter a 6-digit PIN (0-9).'; els.pinMsg.className = 'pin-msg err'; }
+        return;
+      }
+      setSharedPin(pinVal);
+      if (els.pinMsg) { els.pinMsg.textContent = `Shared Teacher PIN updated to ${pinVal}.`; els.pinMsg.className = 'pin-msg ok'; }
+      showToast(`Teacher PIN updated to ${pinVal} for all teachers.`);
+      renderAccountUI();
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const guarded = e.target.closest('[data-teacher-only="true"], #teacherDd');
+    if (!guarded) return;
+    if (!isTeacherUser(getActiveUser())) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (els.ddT) els.ddT.classList.remove('open');
+      if (els.teacherDdBtn) els.teacherDdBtn.setAttribute('aria-expanded', 'false');
+      showToast('Teacher access required: sign in with the 6-digit teacher PIN.');
+    }
+  }, true);
+
+  const observer = new MutationObserver(() => {
+    const curUn = (els.un?.textContent || '').trim().toLowerCase();
+    const curEm = (els.em?.textContent || '').trim().toLowerCase();
+    const active = getActiveUser();
+    if (
+      (active && (curUn === 'demo user' || curEm === 'demo@example.com' || curEm === 'example@gmail.com' || curEm.endsWith('@quizlify.app') || curUn !== (active.username || '').trim().toLowerCase())) ||
+      (!active && (curUn === 'demo user' || curEm === 'demo@example.com'))
+    ) {
+      renderAccountUI();
+    }
+  });
+  [els.un, els.em, els.av].forEach(el => {
+    if (el) observer.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  if (els.addForm) {
+    els.addForm.addEventListener('submit', e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const fn = document.getElementById('fn').value.trim();
+      const fe = document.getElementById('fe').value.trim();
+      const err = document.getElementById('err');
+      if (!fn || (fe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe))) {
+        if (err) err.textContent = 'Enter a valid username and email.';
+        return;
+      }
+      if (err) err.textContent = '';
+      const newAcc = { id: (fe || fn).toLowerCase(), username: fn, email: fe || '', password: '', role: 'student', signedInAt: new Date().toISOString() };
+      const accounts = getAccounts().filter(a => a.id !== newAcc.id);
+      accounts.unshift(newAcc);
+      localStorage.setItem('quizlify-accounts', JSON.stringify(accounts));
+      const { password, ...sessionAcc } = newAcc;
+      localStorage.setItem('quizlify-user', JSON.stringify(sessionAcc));
+      els.addForm.reset();
+      els.addForm.hidden = true;
+      renderAccountUI();
+    }, true);
+  }
+
+  if (els.outBtn) {
+    els.outBtn.addEventListener('click', async e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const active = getActiveUser();
+      const loginUrl = localStorage.getItem('quizlify-login-url') || DEFAULT_LOGIN_PAGE;
+      if (active) {
+        const remaining = getAccounts().filter(a => {
+          if (active.id && a.id) return a.id !== active.id;
+          if (active.email && a.email) return a.email.toLowerCase() !== active.email.toLowerCase();
+          return a.username.toLowerCase() !== active.username.toLowerCase();
+        });
+        if (remaining.length > 0) localStorage.setItem('quizlify-accounts', JSON.stringify(remaining));
+        else localStorage.removeItem('quizlify-accounts');
+      } else {
+        localStorage.removeItem('quizlify-accounts');
+      }
+      Object.keys(localStorage).forEach(key => {
+        if (key !== 'quizlify-theme' && key !== 'quizlify-accent' && key !== 'quizlify-accounts' && key !== PIN_STORAGE_KEY && key !== 'quizlify-login-url') {
+          localStorage.removeItem(key);
+        }
+      });
+      sessionStorage.clear();
+      renderAccountUI();
+      showToast('Logged out successfully.');
+      setTimeout(() => { window.location.href = loginUrl; }, 250);
+    }, true);
+  }
+
+  // Gradebook logic
+  const isValidEntry = e => e && typeof e.name === 'string' && Number.isFinite(+e.score) && Number.isFinite(+e.total) && +e.total > 0;
+  const toPct = e => Math.round((Number(e.score) / Number(e.total)) * 100);
+
+  function getAllAttempts() {
+    const raw = readJson(SCORES_KEY, []);
+    return (Array.isArray(raw) ? raw : []).filter(isValidEntry);
+  }
+
+  function renderScoresDashboard() {
+    if (!isTeacherUser(getActiveUser())) return;
+
+    const attempts = getAllAttempts();
+    const uniqueNames = new Set(attempts.map(a => a.name.trim().toLowerCase()));
+    const totalAttempts = attempts.length;
+
+    document.getElementById('statUniqueStudents').textContent = String(uniqueNames.size);
+    document.getElementById('statTotalAttempts').textContent =
+      `${totalAttempts} total ${totalAttempts === 1 ? 'attempt' : 'attempts'}`;
+
+    if (!totalAttempts) {
+      document.getElementById('statAvg').textContent = '0%';
+      document.getElementById('statAvgMarks').textContent = '0 / 0 avg marks';
+      document.getElementById('statHigh').textContent = '–';
+      document.getElementById('statHighStudent').textContent = 'No attempts yet';
+      document.getElementById('statPass').textContent = '0%';
+      document.getElementById('statPassCount').textContent = '0 of 0 passed';
+    } else {
+      const avgPct = Math.round(attempts.reduce((s, a) => s + toPct(a), 0) / totalAttempts);
+      const avgMarks = (attempts.reduce((s, a) => s + Number(a.score), 0) / totalAttempts).toFixed(1);
+      const avgTotal = (attempts.reduce((s, a) => s + Number(a.total), 0) / totalAttempts).toFixed(1);
+      const best = [...attempts].sort((a, b) => toPct(b) - toPct(a) || Number(b.score) - Number(a.score))[0];
+      const passedCount = attempts.filter(a => toPct(a) >= 60).length;
+      const passRate = Math.round((passedCount / totalAttempts) * 100);
+
+      document.getElementById('statAvg').textContent = `${avgPct}%`;
+      document.getElementById('statAvgMarks').textContent = `${avgMarks} / ${avgTotal} avg marks`;
+      document.getElementById('statHigh').textContent = `${toPct(best)}%`;
+      document.getElementById('statHighStudent').textContent = `${best.name} (${best.score}/${best.total})`;
+      document.getElementById('statPass').textContent = `${passRate}%`;
+      document.getElementById('statPassCount').textContent = `${passedCount} of ${totalAttempts} passed`;
+    }
+
+    const q = (document.getElementById('tsSearch')?.value || '').trim().toLowerCase();
+    const genreFilter = document.getElementById('tsGenre')?.value || 'ALL';
+    const sortMode = document.getElementById('tsSort')?.value || 'score-desc';
+
+    const countByStudent = new Map();
+    attempts.forEach(a => {
+      const k = a.name.trim().toLowerCase();
+      countByStudent.set(k, (countByStudent.get(k) || 0) + 1);
+    });
+
+    let rows = attempts.filter(a => {
+      const matchName = !q || a.name.toLowerCase().includes(q);
+      const matchGenre = genreFilter === 'ALL' || (a.genre || 'Random') === genreFilter;
+      return matchName && matchGenre;
+    });
+
+    if (sortMode === 'score-asc') {
+      rows.sort((a, b) => toPct(a) - toPct(b) || Number(a.score) - Number(b.score));
+    } else if (sortMode === 'name-asc') {
+      rows.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      rows.sort((a, b) => toPct(b) - toPct(a) || Number(b.score) - Number(a.score));
+    }
+
+    document.getElementById('tsShownCount').textContent = `${rows.length} of ${totalAttempts} attempts`;
+
+    const host = document.getElementById('tsTableHost');
+    host.replaceChildren();
+
+    if (!rows.length) {
+      host.className = 'ts-empty';
+      host.textContent = totalAttempts
+        ? 'No student attempts match the current search or genre filter.'
+        : 'No student test scores recorded yet. Students appear here after completing a quiz.';
+      return;
+    }
+
+    host.className = 'ts-wrap';
+    const table = document.createElement('table');
+    table.className = 'ts-table';
+    table.innerHTML = '<thead><tr><th>#</th><th>Student</th><th>Marks</th><th>Score</th><th>Attempts</th><th>Topic</th><th>Date</th></tr></thead>';
+    const tbody = document.createElement('tbody');
+
+    rows.forEach((entry, idx) => {
+      const p = toPct(entry);
+      const passed = p >= 60;
+      const tr = document.createElement('tr');
+      const attCount = countByStudent.get(entry.name.trim().toLowerCase()) || 1;
+      const topic = [entry.genre || 'Random', entry.difficulty].filter(Boolean).join(' · ');
+
+      const cells = [
+        String(idx + 1),
+        entry.name,
+        `${entry.score} / ${entry.total}`,
+        passed ? `Pass · ${p}%` : `Needs review · ${p}%`,
+        String(attCount),
+        topic,
+        entry.date || '–'
+      ];
+
+      cells.forEach((txt, cIdx) => {
+        const td = document.createElement('td');
+        if (cIdx === 3) {
+          const span = document.createElement('span');
+          span.className = `ts-pill ${passed ? 'pass' : 'fail'}`;
+          span.textContent = txt;
+          td.appendChild(span);
+        } else {
+          td.textContent = txt;
+        }
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    host.appendChild(table);
+  }
+
+  document.getElementById('tsSearch')?.addEventListener('input', renderScoresDashboard);
+  document.getElementById('tsGenre')?.addEventListener('change', renderScoresDashboard);
+  document.getElementById('tsSort')?.addEventListener('change', renderScoresDashboard);
+
+  document.getElementById('seedSampleBtn')?.addEventListener('click', () => {
+    const sample = [
+      { name: 'Aarav Sharma', score: 9, total: 10, genre: 'Science', difficulty: 'Easy', date: '12/11/2026' },
+      { name: 'Maya Gurung', score: 8, total: 10, genre: 'Maths', difficulty: 'Hard', date: '12/11/2026' },
+      { name: 'Rohan Thapa', score: 5, total: 10, genre: 'History', difficulty: 'Easy', date: '12/11/2026' },
+      { name: 'Sita Adhikari', score: 7, total: 10, genre: 'Geography', difficulty: 'Easy', date: '12/11/2026' }
+    ];
+    const merged = [...getAllAttempts(), ...sample];
+    localStorage.setItem(SCORES_KEY, JSON.stringify(merged));
+    showToast('Sample student scores added.');
+    renderScoresDashboard();
+  });
+
+  document.getElementById('clearScoresBtn')?.addEventListener('click', () => {
+    localStorage.removeItem(SCORES_KEY);
+    localStorage.removeItem('quickQuizLatestScore');
+    showToast('All recorded test scores cleared.');
+    renderScoresDashboard();
+  });
+
+  document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+    const attempts = getAllAttempts();
+    if (!attempts.length) {
+      showToast('No test scores to export.');
+      return;
+    }
+    const csvRows = [
+      ['Student', 'Score', 'Total', 'Percentage', 'Genre', 'Difficulty', 'Date'],
+      ...attempts.map(a => [
+        `"${String(a.name).replace(/"/g, '""')}"`,
+        a.score,
+        a.total,
+        `${toPct(a)}%`,
+        `"${String(a.genre || 'Random').replace(/"/g, '""')}"`,
+        `"${String(a.difficulty || '').replace(/"/g, '""')}"`,
+        `"${String(a.date || '').replace(/"/g, '""')}"`
+      ])
+    ];
+    const blob = new Blob([csvRows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'quizlify-test-scores.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('CSV exported.');
+  });
+
+  window.addEventListener('storage', () => { renderAccountUI(); renderScoresDashboard(); });
+  window.addEventListener('pageshow', () => { renderAccountUI(); renderScoresDashboard(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    getSharedPin();
+    renderAccountUI();
+    renderScoresDashboard();
+    setTimeout(() => { renderAccountUI(); renderScoresDashboard(); }, 50);
+  });
+})();
+</script>
+</body>
+</html>

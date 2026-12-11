@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Teacher Question Manager</title>
+  <script>
+    (function () {
+      function applyThemeFromStorage() {
+        var t = null, c = null;
+        try {
+          t = localStorage.getItem('quizlify-theme');
+          c = localStorage.getItem('quizlify-accent');
+        } catch (e) {}
+        var d = document.documentElement;
+        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.accent = c || 'orange';
+      }
+      applyThemeFromStorage();
+      window.__applyQuizlifyTheme = applyThemeFromStorage;
+    })();
+  </script>
+  <link rel="stylesheet" href="style_2.css">
+
+  <style>
+    :root {
+      --orange: #F97316;
+      --on-accent: #111;
+      --soft: #FDBA74;
+      --bg: #fff;
+      --fg: #141414;
+      --mut: #52525b;
+      --line: #e4e4e7;
+      --tint: #FFF3E8;
+      --focus: #C2410C;
+      --bad: #b91c1c;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #000;
+      --fg: #f5f3ef;
+      --mut: #b4b4ba;
+      --line: #2c2c2c;
+      --tint: #17110c;
+      --focus: #FB923C;
+      --bad: #f87171;
+    }
+    html[data-accent="purple"] { --orange: #7C3AED; --on-accent: #fff; --soft: #C4B5FD; --tint: #F3EEFF; --focus: #6D28D9; }
+    html[data-theme="dark"][data-accent="purple"] { --tint: #150F24; --focus: #A78BFA; }
+    html[data-accent="blue"] { --orange: #2563EB; --on-accent: #fff; --soft: #93C5FD; --tint: #EAF1FF; --focus: #1D4ED8; }
+    html[data-theme="dark"][data-accent="blue"] { --tint: #0B1424; --focus: #60A5FA; }
+    html[data-accent="red"] { --orange: #DC2626; --on-accent: #fff; --soft: #FCA5A5; --tint: #FEEEEE; --focus: #B91C1C; }
+    html[data-theme="dark"][data-accent="red"] { --tint: #1F0D0D; --focus: #F87171; }
+    html[data-accent="yellow"] { --orange: #EAB308; --on-accent: #111; --soft: #FDE047; --tint: #FEF9DB; --focus: #854D0E; }
+    html[data-theme="dark"][data-accent="yellow"] { --tint: #1A1605; --focus: #FACC15; }
+    html[data-accent="green"] { --orange: #15803D; --on-accent: #fff; --soft: #86EFAC; --tint: #E9F8EE; --focus: #166534; }
+    html[data-theme="dark"][data-accent="green"] { --tint: #0A1A10; --focus: #4ADE80; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--tint);
+      color: var(--fg);
+      transition: background .25s, color .25s;
+    }
+
+    main {
+      width: min(100%, 760px);
+      padding: 30px;
+      border: 2px solid var(--orange);
+      border-radius: 18px;
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .1);
+    }
+
+    h1 { margin-top: 0; color: var(--fg); }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    input, select, button { font: inherit; }
+
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--soft);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button { cursor: pointer; }
+
+    .primary {
+      min-height: 44px;
+      margin-top: 18px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--orange);
+      color: var(--on-accent);
+      font-weight: 700;
+    }
+
+    .primary:hover { filter: brightness(.92); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar a {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--orange);
+      color: var(--on-accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .toolbar a:hover { background: var(--focus); }
+
+    .question-card {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .question-card p {
+      margin: 6px 0;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .delete {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--bad);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--bad);
+      font-weight: 700;
+    }
+
+    .message {
+      min-height: 24px;
+      color: var(--focus);
+      font-weight: 700;
+    }
+
+    .choices {
+      margin: 8px 0;
+      padding-left: 24px;
+      list-style: decimal;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 14px; }
+      main { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teacher Question Manager</h1>
+    <p>
+      Add questions for the quiz. Choose the genre and difficulty, enter four
+      choices, and mark the correct choice.
+    </p>
+
+    <div class="toolbar">
+      <a href="Questions.html">Open quiz engine</a>
+      <a href="index.html#top">Back to home</a>
+    </div>
+
+    <form id="question-form">
+      <label for="question">Question</label>
+      <input
+        id="question"
+        maxlength="240"
+        required
+        placeholder="Type the question"
+      >
+
+      <label for="genre">Genre</label>
+      <select id="genre" required>
+        <option value="Geography">Geography</option>
+        <option value="History">History</option>
+        <option value="Science">Science</option>
+        <option value="Maths">Maths</option>
+      </select>
+
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty" required>
+        <option value="Easy">Easy</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <label for="choice-a">Choice A</label>
+      <input id="choice-a" maxlength="160" required>
+
+      <label for="choice-b">Choice B</label>
+      <input id="choice-b" maxlength="160" required>
+
+      <label for="choice-c">Choice C</label>
+      <input id="choice-c" maxlength="160" required>
+
+      <label for="choice-d">Choice D</label>
+      <input id="choice-d" maxlength="160" required>
+
+      <label for="correct-answer">Correct choice</label>
+      <select id="correct-answer" required>
+        <option value="0">A</option>
+        <option value="1">B</option>
+        <option value="2">C</option>
+        <option value="3">D</option>
+      </select>
+
+      <button class="primary" type="submit">Add question</button>
+    </form>
+
+    <p id="message" class="message" role="status"></p>
+    <h2>Questions you added</h2>
+    <div id="question-list"></div>
+  </main>
+
+  <script>
+    "use strict";
+
+    if (typeof window.__applyQuizlifyTheme === "function") {
+      window.__applyQuizlifyTheme();
+    }
+    window.addEventListener("storage", () => window.__applyQuizlifyTheme && window.__applyQuizlifyTheme());
+    window.addEventListener("pageshow", () => window.__applyQuizlifyTheme && window.__applyQuizlifyTheme());
+    window.addEventListener("focus", () => window.__applyQuizlifyTheme && window.__applyQuizlifyTheme());
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && window.__applyQuizlifyTheme) window.__applyQuizlifyTheme();
+    });
+
+    const STORAGE_KEY = "quickQuizTeacherQuestions";
+    const form = document.getElementById("question-form");
+    const message = document.getElementById("message");
+    const questionList = document.getElementById("question-list");
+
+    function getQuestions() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+        if (!Array.isArray(saved)) {
+          return [];
+        }
+
+        return saved.filter((item) =>
+          item &&
+          typeof item.id === "string" &&
+          typeof item.question === "string" &&
+          Array.isArray(item.options) &&
+          item.options.length === 4 &&
+          Number.isInteger(item.answer) &&
+          item.answer >= 0 &&
+          item.answer < 4
+        );
+      } catch {
+        return [];
+      }
+    }
+
+    function saveQuestions(questions) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+    }
+
+    function renderQuestions() {
+      const questions = getQuestions();
+      questionList.replaceChildren();
+
+      if (questions.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No teacher-added questions yet.";
+        questionList.appendChild(empty);
+        return;
+      }
+
+      questions.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const title = document.createElement("strong");
+        title.textContent = item.question;
+
+        const details = document.createElement("p");
+        details.textContent = item.genre + " · " + item.difficulty;
+
+        const choices = document.createElement("ol");
+        choices.className = "choices";
+
+        item.options.forEach((choice, index) => {
+          const li = document.createElement("li");
+
+          if (index === item.answer) {
+            li.textContent = choice + " (correct answer)";
+          } else {
+            li.textContent = choice;
+          }
+
+          choices.appendChild(li);
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete";
+        remove.textContent = "Delete question";
+        remove.addEventListener("click", () => deleteQuestion(item.id));
+
+        card.append(title, details, choices, remove);
+        questionList.appendChild(card);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const question = document.getElementById("question").value.trim();
+
+      const options = [
+        document.getElementById("choice-a").value.trim(),
+        document.getElementById("choice-b").value.trim(),
+        document.getElementById("choice-c").value.trim(),
+        document.getElementById("choice-d").value.trim()
+      ];
+
+      if (!question || options.some((choice) => !choice)) {
+        message.textContent = "Fill in the question and all four choices.";
+        return;
+      }
+
+      const newQuestion = {
+        id: Date.now().toString(36) + "-" +
+          Math.random().toString(36).slice(2),
+        genre: document.getElementById("genre").value,
+        difficulty: document.getElementById("difficulty").value,
+        question: question,
+        options: options,
+        answer: Number(
+          document.getElementById("correct-answer").value
+        )
+      };
+
+      try {
+        const questions = getQuestions();
+        questions.push(newQuestion);
+        saveQuestions(questions);
+        form.reset();
+        message.textContent =
+          "Question added. It is available in the quiz engine.";
+        renderQuestions();
+      } catch {
+        message.textContent =
+          "Could not save the question. Browser storage may be unavailable.";
+      }
+    });
+
+    function deleteQuestion(id) {
+      try {
+        const remaining = getQuestions().filter(
+          (item) => item.id !== id
+        );
+
+        saveQuestions(remaining);
+        message.textContent = "Question deleted.";
+        renderQuestions();
+      } catch {
+        message.textContent =
+          "Could not delete the question. Browser storage may be unavailable.";
+      }
+    }
+
+    renderQuestions();
+  </script>
+</body>
+</html>

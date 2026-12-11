@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>My Results | Quizlify</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('quizlify-theme'),c=localStorage.getItem('quizlify-accent')}catch(e){}var d=document.documentElement;d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.accent=c||'orange'</script>
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<style>
+.results-page{padding:48px 0 80px}.results-hero{text-align:center;margin:0 auto 34px;max-width:760px}.results-hero .kicker{font:800 .78rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}.results-hero h1{font:800 clamp(2.5rem,7vw,5rem)/.98 var(--head);letter-spacing:-.055em;margin:10px 0}.results-hero p{color:var(--mut)}
+.results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}.result-stat,.result-panel{border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);box-shadow:6px 6px 0 var(--fg);padding:22px;min-width:0}.result-stat span{display:block;color:var(--mut);font-weight:800;font-size:.85rem}.result-stat strong{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--head);margin-top:8px}
+.result-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.result-panel h2{font:800 1.5rem var(--head);margin-bottom:6px}.result-sub{color:var(--mut);margin-bottom:18px}.result-list{display:grid;gap:12px}.attempt{border:1px solid var(--line);border-radius:15px;padding:16px;background:var(--bg)}.attempt-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.mode-pill{display:inline-block;border-radius:99px;padding:5px 10px;background:var(--tint);font-size:.78rem;font-weight:800}.attempt strong{font:800 1.25rem var(--head)}.attempt small{color:var(--mut)}
+.subject-row{display:grid;grid-template-columns:minmax(90px,130px) 1fr 48px;gap:10px;align-items:center;margin:13px 0}.subject-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.subject-track span{display:block;height:100%;background:var(--orange);border-radius:99px}.subject-row b{font-size:.85rem}.subject-row small{color:var(--mut);text-align:right}
+.insight{padding:16px;border-radius:15px;background:var(--tint);margin-top:12px}.insight h3{font:800 1.05rem var(--head);margin-bottom:6px}.insight p{color:var(--mut);font-size:.95rem}.empty-results{padding:24px;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut);text-align:center}.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+@media(max-width:760px){.result-columns{grid-template-columns:1fr}.results-grid{grid-template-columns:1fr}}
+</style></head><body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html#top" aria-label="Quizlify home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="ac"/><path d="M9 17l5 5 9-11" fill="none" class="ck" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Quizlify</span>
+    </a>
+  </div>
+
+  <div class="nav">
+    <button class="hb" id="hb" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a class="nl" href="index.html#top">Home</a></li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-t">Teachers <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-t">
+          <li><a href="Teacher question.html">Questions</a></li>
+          <li><a href="Test score.html">Test Scores</a></li>
+          <li><a href="teacher_resources_quizlify.html">Resources</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-s">Students <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-s">
+          <li><a href="Questions.html">Test</a></li>
+          <li><a href="Practice.html">Practice</a></li>
+          <li><a href="results.html" aria-current="page">Results</a></li>
+        </ul>
+      </li>
+      <li><a class="nl" href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <div class="tools">
+      <button class="theme" id="theme" aria-label="Switch to dark mode">
+        <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+      </button>
+      <div class="pwrap" id="pwrap">
+        <button class="prof" id="profBtn" type="button" aria-label="Profile and accounts" aria-haspopup="true" aria-expanded="false" aria-controls="pp"><svg class="ic"><use href="#i-user"/></svg></button>
+        <div class="pp" id="pp" role="group" aria-label="Profile">
+          <div class="who"><span class="av" id="av"></span><div class="at"><span class="un" id="un"></span><span class="em" id="em"></span></div></div>
+          <h2 class="ph">Accounts</h2>
+          <ul id="accList"></ul>
+          <p class="em pad" id="noAcc" hidden>No accounts yet.</p>
+          <button class="pi" id="addBtn" type="button" aria-expanded="false" aria-controls="addForm">Add account</button>
+          <form class="aform" id="addForm" hidden novalidate autocomplete="off">
+            <label class="fld" for="fn">Username<input id="fn" name="username" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="fld" for="fe">Gmail or email<input id="fe" name="email" type="email" maxlength="80" autocomplete="off" inputmode="email"></label>
+            <p class="err" id="err" role="alert"></p>
+            <p class="note">Demo only: this is not real Google sign-in, and no password is needed.</p>
+            <div class="row"><button class="btn" type="submit">Add account</button><button class="btn2" type="button" id="cancel">Cancel</button></div>
+          </form>
+          <button class="pi" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings <svg class="ic chev"><use href="#i-chev"/></svg></button>
+          <div id="setBox" hidden><p class="ph">Colour theme</p><div class="sw"><button class="swb" type="button" data-c="orange" aria-pressed="false"><span class="dot" style="background:#F97316;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Orange</button><button class="swb" type="button" data-c="purple" aria-pressed="false"><span class="dot" style="background:#7C3AED;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Purple</button><button class="swb" type="button" data-c="blue" aria-pressed="false"><span class="dot" style="background:#2563EB;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Blue</button><button class="swb" type="button" data-c="red" aria-pressed="false"><span class="dot" style="background:#DC2626;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Red</button><button class="swb" type="button" data-c="yellow" aria-pressed="false"><span class="dot" style="background:#EAB308;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Yellow</button><button class="swb" type="button" data-c="green" aria-pressed="false"><span class="dot" style="background:#15803D;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Green</button></div></div>
+          <button class="pi out" id="outBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="results-page"><div class="wrap">
+<section class="results-hero"><p class="kicker">YOUR LEARNING OVERVIEW</p><h1>My <span class="mk">Results.</span></h1><p>Review your practice sessions and main tests, track your marks, and find the subjects that need more attention.</p></section>
+<section class="results-grid" aria-label="Overall results">
+<article class="result-stat"><span>Practice sessions</span><strong id="practice-count">0</strong></article>
+<article class="result-stat"><span>Main tests</span><strong id="test-count">0</strong></article>
+<article class="result-stat"><span>Overall average</span><strong id="average-score">—</strong></article></section>
+<div class="result-columns">
+<section class="result-panel"><h2>Attempt history</h2><p class="result-sub">Your recent practice and main-test marks.</p><div id="attempt-history" class="result-list"></div></section>
+<section class="result-panel"><h2>Subject analysis</h2><p class="result-sub">Based on all saved attempts, including practice and main tests.</p><div id="subject-analysis"></div><div id="study-advice"></div></section>
+</div>
+<div class="result-actions"><a class="btn" href="Practice.html">Continue practising</a><a class="btn" href="Questions.html">Take a main test</a></div>
+</div></main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <h2>About</h2>
+      <ul>
+        <li><a href="#" 0001112223="Contact Us">Contact Us</a></li>
+        <li><a href="#" Quizzle.com="Company">Company</a></li>
+        <li><a href="#" bit="Careers">Careers</a></li>
+        <li><a href="#" Not any events happening right now="Events">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Solutions</h2>
+      <ul>
+        <li><a href="#" data-soon="For Schools">For Schools</a></li>
+        <li><a href="#" data-soon="For Higher Education">For Higher Education</a></li>
+        <li><a href="#" data-soon="For Teachers">For Teachers</a></li>
+        <li><a href="#" data-soon="For Students">For Students</a></li>
+        <li><a href="#" data-soon="For Family and Friends">For Family and Friends</a></li>
+        <li><a href="#" data-soon="For Kids and Parents">For Kids and Parents</a></li>
+        <li><a href="#" data-soon="For Communities">For Communities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="#" data-soon="Help Center">Help Center</a></li>
+        <li><a href="#" data-soon="Blog">Blog</a></li>
+        <li><a href="#" data-soon="Webinars">Webinars</a></li>
+        <li><a href="#" data-soon="Safety Center">Safety Center</a></li>
+        <li><a href="#" data-soon="Guides">Guides</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 Quizlify</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+ const KEY="quizlify-student-results", $=id=>document.getElementById(id); let history=[];
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(saved))history=saved.filter(x=>x&&Number.isFinite(+x.score)&&Number.isFinite(+x.total)&&+x.total>0)}catch{}
+ const practices=history.filter(x=>x.mode==="practice"),tests=history.filter(x=>x.mode==="test");
+ const average=history.length?Math.round(history.reduce((s,x)=>s+(+x.score/+x.total),0)/history.length*100):null;
+ $("practice-count").textContent=practices.length;$("test-count").textContent=tests.length;$("average-score").textContent=average===null?"—":average+"%";
+ const host=$("attempt-history");
+ if(!history.length){host.innerHTML='<div class="empty-results">No results yet. Complete a practice session or main test and your marks will appear here.</div>'}
+ else{[...history].reverse().forEach(item=>{const card=document.createElement("article");card.className="attempt";const top=document.createElement("div");top.className="attempt-top";const pill=document.createElement("span");pill.className="mode-pill";pill.textContent=item.mode==="practice"?"Practice":"Main test";const score=document.createElement("strong");score.textContent=`${item.score} / ${item.total} · ${Math.round(item.score/item.total*100)}%`;top.append(pill,score);const detail=document.createElement("small");detail.textContent=`${item.genre||"Mixed subjects"} · ${item.difficulty||"Mixed difficulty"} · ${item.date||""}`;card.append(top,detail);host.append(card)})}
+ const aggregate={};history.forEach(item=>Object.entries(item.subjectStats||{}).forEach(([subject,stats])=>{if(!aggregate[subject])aggregate[subject]={correct:0,total:0};aggregate[subject].correct+=Number(stats.correct)||0;aggregate[subject].total+=Number(stats.total)||0}));
+ const subjects=Object.entries(aggregate).filter(([,s])=>s.total>0).map(([name,s])=>({name,...s,percent:Math.round(s.correct/s.total*100)})).sort((a,b)=>a.percent-b.percent);
+ const analysis=$("subject-analysis");
+ if(!subjects.length){analysis.innerHTML='<div class="empty-results">Subject analysis will appear after your first saved attempt.</div>'}
+ else{subjects.forEach(s=>{const row=document.createElement("div");row.className="subject-row";const name=document.createElement("b");name.textContent=s.name;const track=document.createElement("div");track.className="subject-track";const fill=document.createElement("span");fill.style.width=s.percent+"%";track.append(fill);const pct=document.createElement("small");pct.textContent=s.percent+"%";row.append(name,track,pct);analysis.append(row)});
+ const weak=subjects[0],strong=subjects[subjects.length-1],advice=$("study-advice");
+ const weakBox=document.createElement("div");weakBox.className="insight";const wh=document.createElement("h3");wh.textContent="Needs more study: "+weak.name;const wp=document.createElement("p");wp.textContent=`Your accuracy is ${weak.percent}%. Spend more practice time on this subject and review the questions you missed.`;weakBox.append(wh,wp);
+ const strongBox=document.createElement("div");strongBox.className="insight";const sh=document.createElement("h3");sh.textContent="Your strongest subject: "+strong.name;const sp=document.createElement("p");sp.textContent=`Your accuracy is ${strong.percent}%. Keep revising it, but you can devote less study time here than to ${weak.name}.`;strongBox.append(sh,sp);advice.append(weakBox,strongBox)}
+})();
+</script></body></html>

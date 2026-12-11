@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Sign in to Quizlify — your space to learn, create and challenge yourself.">
+  <title>Quizlify — Sign in</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101113;--panel:#17191c;--ink:#f7f7f5;--muted:#a4a6aa;--soft:#777b81;--line:#303338;--orange:#ff7a1a;--orange2:#ff9b4a;--radius:22px;--shadow:0 28px 80px #0008}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;padding:28px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#27221e 0%,var(--bg) 52%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}.shell{width:min(1100px,100%);min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;overflow:hidden;border:1px solid #ffffff12;border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+    .visual{position:relative;isolation:isolate;overflow:hidden;padding:42px 46px;background:radial-gradient(circle at 82% 18%,#ffb36b77,transparent 29%),radial-gradient(circle at 8% 95%,#9e390d88,transparent 34%),linear-gradient(145deg,#f4771b 0%,#e65e0b 48%,#a83b08 100%);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+    .visual:before,.visual:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff24;border-radius:50%;width:410px;height:410px;right:-190px;bottom:65px}.visual:after{width:300px;height:300px;right:-135px;bottom:120px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.7px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#17191ce8;display:grid;place-items:center;box-shadow:0 8px 24px #69250655}.brand-mark svg{width:22px;height:22px}
+    .visual-copy{position:relative;z-index:1;margin:50px 0 38px}.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:850;color:#fff0df}.eyebrow:before{content:"";width:20px;height:2px;background:#fff8}.visual h1{max-width:440px;margin:18px 0 16px;font-size:clamp(38px,4.5vw,56px);line-height:1.02;letter-spacing:-2.8px}.visual-copy p{max-width:390px;margin:0;color:#fff0e5;font-size:14px;line-height:1.8}
+    .preview{max-width:390px;padding:18px 19px;border:1px solid #ffffff3d;border-radius:17px;background:#35160735;backdrop-filter:blur(12px)}.preview-top,.preview-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-top{font-size:10px;letter-spacing:1.2px;color:#ffe5d1;font-weight:750}.live{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none}.dot{width:7px;height:7px;border-radius:50%;background:#b8ffc9;box-shadow:0 0 0 4px #b8ffc933}.preview-title{font-size:15px;font-weight:750;margin:17px 0 13px}.progress{height:6px;border-radius:10px;background:#ffffff40;overflow:hidden}.progress span{display:block;width:72%;height:100%;border-radius:10px;background:#fff}.preview-bottom{margin-top:11px;font-size:10px;color:#ffe2ca}.visual-foot{font-size:10px;color:#ffe0c7b8}
+    .form-side{padding:52px clamp(28px,5vw,66px);display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#191b1e,#141517)}.form-wrap{width:100%;max-width:390px;margin:auto}.mobile-brand{display:none}.welcome{margin:0 0 8px;font-size:30px;line-height:1.15;letter-spacing:-1.2px;font-weight:800}.sub{margin:0 0 26px;color:var(--muted);font-size:13px;line-height:1.7}.form-panel[hidden]{display:none!important}.field{margin:0 0 16px}label.field-label{display:block;margin:0 0 8px;color:#e4e4e2;font-size:11px;font-weight:750;letter-spacing:.2px}.input-wrap{position:relative}.input-wrap input{width:100%;height:48px;padding:0 44px 0 14px;border:1px solid var(--line);border-radius:10px;outline:none;background:#202226;color:var(--ink);font-size:13px;transition:border-color .18s,box-shadow .18s}.input-wrap input::placeholder{color:#777b82}.input-wrap input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff7a1a20}.pin-input{letter-spacing:6px;font-weight:750}.input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8d9198;pointer-events:none}.toggle-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#c1c3c7;padding:6px;font-size:10px;font-weight:800;cursor:pointer}.field-hint{margin:-8px 0 15px;color:var(--soft);font-size:10.5px;line-height:1.55}.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}.remember{display:flex;align-items:center;gap:8px;color:#b8bbc0;font-size:11px}.remember input{width:14px;height:14px;margin:0;accent-color:var(--orange)}.text-link{border:0;padding:0;background:none;color:var(--orange2);font-size:11px;font-weight:750;cursor:pointer}.text-link:hover{text-decoration:underline}.primary{width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--orange),#ff963f);color:#1b120b;font-size:13px;font-weight:850;cursor:pointer;box-shadow:0 9px 24px #ff791e25;transition:transform .18s,filter .18s}.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.secondary{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#222428;color:#e7e7e5;font-size:12px;font-weight:700;cursor:pointer}.secondary:hover{border-color:#555a62}.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#777b82;font-size:9px;letter-spacing:1.3px;font-weight:800}.divider:before,.divider:after{content:"";height:1px;background:#303338;flex:1}.signup{text-align:center;color:#999da4;font-size:11px}.secure{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:24px;color:#777c83;font-size:10px}.secure svg{width:13px;height:13px;color:#a5a8ad}.notice{display:none;margin:0 0 16px;padding:11px 12px;border-radius:9px;font-size:11.5px;line-height:1.55}.notice.show{display:block}.notice.error{background:#3a2022;color:#ffb4b4;border:1px solid #71383d}.notice.success{background:#1c3327;color:#a9edc2;border:1px solid #315b42}.notice.info{background:#38291d;color:#ffd0a5;border:1px solid #684426}.code-input{letter-spacing:8px;text-align:center;font-size:19px!important;font-weight:800;padding-left:22px!important}.back-link{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;border:0;background:none;color:#b6bac0;font-size:11px;font-weight:700;cursor:pointer}.back-link:hover{color:var(--orange2)}
+    @media(max-width:780px){body{padding:14px}.shell{grid-template-columns:1fr;min-height:0;border-radius:18px;max-width:520px}.visual{display:none}.form-side{padding:34px 25px;min-height:650px}.mobile-brand{display:flex;align-items:center;gap:9px;margin-bottom:32px;font-weight:850;font-size:18px}.mobile-brand .brand-mark{width:32px;height:32px;border-radius:10px}.welcome{font-size:27px}.sub{margin-bottom:22px}.secure{margin-top:22px}}
+    @media(max-width:380px){body{padding:8px}.form-side{padding:28px 19px}.row-between{align-items:flex-start}.welcome{font-size:25px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="shell" id="shell">
+  <section class="visual" aria-label="Quizlify introduction">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 4.5v16M9 7h7M9 11h6"/><path d="m14 15 2 2 4-4"/></svg></span>Quizlify</div>
+    <div class="visual-copy"><div class="eyebrow">Learn · Create · Challenge</div><h1>Make every question count.</h1><p>A focused space to create better quizzes, test what you know, and turn small learning sessions into real progress.</p></div>
+    <div class="preview"><div class="preview-top"><span>YOUR LEARNING SPACE</span><span class="live"><i class="dot"></i> Ready when you are</span></div><div class="preview-title">Small steps. Stronger understanding.</div><div class="progress"><span></span></div><div class="preview-bottom"><span>Learn at your pace</span><span>Keep progressing&nbsp; →</span></div></div>
+    <div class="visual-foot">© 2026 Quizlify · A smarter way to practise</div>
+  </section>
+
+  <section class="form-side" id="loginPanel"><div class="form-wrap">
+    <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 4.5v16M9 7h7M9 11h6"/></svg></span>Quizlify</div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <section class="form-panel" id="passwordPanel">
+      <h1 class="welcome">Welcome back</h1>
+      <p class="sub">Sign in with your account or create a new one.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="username">Username or email</label>
+          <div class="input-wrap">
+            <input id="username" name="username" autocomplete="username" placeholder="Enter your username or email" required>
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="password">Password</label>
+          <div class="input-wrap">
+            <input id="password" name="password" type="password" minlength="9" autocomplete="current-password" placeholder="More than 8 characters" required>
+            <button class="toggle-pass" type="button" data-toggle="password">SHOW</button>
+          </div>
+        </div>
+        <p class="field-hint">Must be more than 8 characters (9+ characters). Existing accounts require the matching password.</p>
+
+        <div class="field">
+          <label class="field-label" for="teacherCode">Teacher 6-digit PIN <span style="font-weight:500;color:#858990">(optional)</span></label>
+          <div class="input-wrap">
+            <input id="teacherCode" name="teacherCode" class="pin-input" inputmode="numeric" maxlength="6" pattern="\d{6}" autocomplete="off" placeholder="6-digit PIN">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </div>
+        <p class="field-hint">Enter the shared 6-digit teacher PIN to unlock teacher quiz &amp; menu access.</p>
+
+        <div class="row-between">
+          <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+          <button class="text-link" type="button" id="forgotLink">Forgot password?</button>
+        </div>
+
+        <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="divider">OR CONTINUE WITH A CODE</div>
+      <button class="secondary" style="width:100%" type="button" id="codeLoginLink">Sign in with email verification code</button>
+      <div class="divider">NEW TO QUIZLIFY?</div>
+      <div class="signup">Don't have an account? <button class="text-link" type="button" id="signupLink">Enter details above to register</button></div>
+    </section>
+
+    <section class="form-panel" id="codeEmailPanel" hidden>
+      <button class="back-link" type="button" data-back="passwordPanel">← Back to sign in</button>
+      <h1 class="welcome">Sign in with a code</h1><p class="sub">We'll send a one-time verification code to the email address linked to your account.</p>
+      <form id="codeEmailForm" novalidate><div class="field"><label class="field-label" for="codeEmail">Email address</label><div class="input-wrap"><input id="codeEmail" type="email" autocomplete="email" placeholder="you@example.com" required><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div></div><button class="primary" type="submit">Send verification code →</button></form>
+    </section>
+
+    <section class="form-panel" id="codeVerifyPanel" hidden>
+      <button class="back-link" type="button" data-back="codeEmailPanel">← Change email</button>
+      <h1 class="welcome">Check your inbox</h1><p class="sub">Enter the 6-digit code sent to <strong id="codeDestination" style="color:#fff"></strong>.</p>
+      <form id="codeVerifyForm" novalidate><div class="field"><label class="field-label" for="loginOtp">Verification code</label><div class="input-wrap"><input class="code-input" id="loginOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></div></div><button class="primary" type="submit">Verify &amp; sign in →</button></form>
+      <div class="signup" style="margin-top:20px">Didn't receive it? <button class="text-link" type="button" id="resendLoginCode">Resend code</button></div>
+    </section>
+
+    <section class="form-panel" id="resetEmailPanel" hidden>
+      <button class="back-link" type="button" data-back="passwordPanel">← Back to sign in</button>
+      <h1 class="welcome">Reset your password</h1><p class="sub">Enter your account email. If an account exists, we'll send a code to help you reset your password.</p>
+      <form id="resetEmailForm" novalidate><div class="field"><label class="field-label" for="resetEmail">Email address</label><div class="input-wrap"><input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com" required><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div></div><button class="primary" type="submit">Send reset code →</button></form>
+    </section>
+
+    <section class="form-panel" id="resetVerifyPanel" hidden>
+      <button class="back-link" type="button" data-back="resetEmailPanel">← Change email</button>
+      <h1 class="welcome">Verify your email</h1><p class="sub">Enter the 6-digit reset code sent to <strong id="resetDestination" style="color:#fff"></strong>.</p>
+      <form id="resetVerifyForm" novalidate><div class="field"><label class="field-label" for="resetOtp">Verification code</label><div class="input-wrap"><input class="code-input" id="resetOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></div></div><button class="primary" type="submit">Verify code →</button></form>
+      <div class="signup" style="margin-top:20px">Didn't receive it? <button class="text-link" type="button" id="resendResetCode">Resend code</button></div>
+    </section>
+
+    <section class="form-panel" id="newPasswordPanel" hidden>
+      <button class="back-link" type="button" data-back="resetVerifyPanel">← Back</button>
+      <h1 class="welcome">Create a new password</h1><p class="sub">Choose a strong password with more than 8 characters.</p>
+      <form id="newPasswordForm" novalidate><div class="field"><label class="field-label" for="newPassword">New password</label><div class="input-wrap"><input id="newPassword" type="password" autocomplete="new-password" minlength="9" placeholder="More than 8 characters" required><button class="toggle-pass" type="button" data-toggle="newPassword">SHOW</button></div></div><div class="field"><label class="field-label" for="confirmPassword">Confirm new password</label><div class="input-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="9" placeholder="Enter it again" required><button class="toggle-pass" type="button" data-toggle="confirmPassword">SHOW</button></div></div><button class="primary" type="submit">Update password →</button></form>
+    </section>
+
+    <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Your account and learning data stay protected.</div>
+  </div></section>
+</main>
+
+<script>
+const DEMO_CODE = '246810';
+const DEFAULT_TEACHER_PIN = '111111';
+const PIN_STORAGE_KEY = 'quizlify-teacher-pin';
+const $ = id => document.getElementById(id);
+const notice = $('notice');
+let activeEmail = '';
+let resetCodeVerified = false;
+
+function message(text, type = 'info') {
+  notice.textContent = text;
+  notice.className = 'notice show ' + type;
+}
+function clearMessage() {
+  notice.textContent = '';
+  notice.className = 'notice';
+}
+function showPanel(id) {
+  document.querySelectorAll('.form-panel').forEach(p => p.hidden = p.id !== id);
+  clearMessage();
+  const panel = $(id);
+  const first = panel.querySelector('input');
+  if (first) setTimeout(() => first.focus(), 30);
+}
+function validEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+function validSixDigitPin(value) {
+  return /^\d{6}$/.test(String(value || '').trim());
+}
+
+function getSharedTeacherPin() {
+  try {
+    const saved = localStorage.getItem(PIN_STORAGE_KEY);
+    if (validSixDigitPin(saved)) return saved.trim();
+    localStorage.setItem(PIN_STORAGE_KEY, DEFAULT_TEACHER_PIN);
+    return DEFAULT_TEACHER_PIN;
+  } catch (_) {
+    return DEFAULT_TEACHER_PIN;
+  }
+}
+
+function getAccounts() {
+  try {
+    const list = JSON.parse(localStorage.getItem('quizlify-accounts') || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveAccounts(list) {
+  localStorage.setItem('quizlify-accounts', JSON.stringify(list));
+}
+
+function findExistingAccount(identifier) {
+  const target = String(identifier || '').trim().toLowerCase();
+  return getAccounts().find(acc => {
+    const u = String(acc.username || '').trim().toLowerCase();
+    const e = String(acc.email || '').trim().toLowerCase();
+    const id = String(acc.id || '').trim().toLowerCase();
+    return u === target || (e && e === target) || (id && id === target);
+  }) || null;
+}
+
+function buildUserProfile(identifier, password, teacherPinInput = '', existingAcc = null) {
+  const trimmedId = String(identifier || '').trim();
+  const trimmedPin = String(teacherPinInput || '').trim();
+  const sharedPin = getSharedTeacherPin();
+  const isEmail = validEmail(trimmedId);
+  const pinMatches = trimmedPin.length > 0 && trimmedPin === sharedPin;
+
+  const role = pinMatches
+    ? 'teacher'
+    : (existingAcc && existingAcc.role === 'teacher' && !trimmedPin ? 'teacher' : 'student');
+
+  const cleanUsername = existingAcc?.username
+    ? existingAcc.username
+    : (isEmail
+        ? trimmedId.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+        : trimmedId);
+
+  return {
+    id: existingAcc?.id || trimmedId.toLowerCase(),
+    username: cleanUsername,
+    email: isEmail ? trimmedId : (existingAcc?.email || ''),
+    password: password || existingAcc?.password || '',
+    role,
+    teacherCode: role === 'teacher' ? sharedPin : null,
+    signedInAt: new Date().toISOString()
+  };
+}
+
+function completeSignIn(userObj, statusMessage) {
+  const { password, ...publicSession } = userObj;
+  localStorage.setItem('quizlify-user', JSON.stringify(publicSession));
+
+  const accounts = getAccounts();
+  const idx = accounts.findIndex(a =>
+    (a.id && a.id === userObj.id) ||
+    (userObj.email && a.email && a.email.toLowerCase() === userObj.email.toLowerCase()) ||
+    (a.username && a.username.toLowerCase() === userObj.username.toLowerCase())
+  );
+
+  const storedAccount = { ...userObj, password: password || (idx >= 0 ? accounts[idx].password : '') };
+  if (idx >= 0) accounts[idx] = storedAccount;
+  else accounts.unshift(storedAccount);
+  saveAccounts(accounts);
+
+  message(statusMessage, 'success');
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 350);
+}
+
+function sendCode(email) {
+  if (!validEmail(email)) {
+    message('Please enter a valid email address.', 'error');
+    return false;
+  }
+  activeEmail = email;
+  message('Demo mode: your verification code is 246810.', 'info');
+  return true;
+}
+
+$('teacherCode').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+});
+
+document.querySelectorAll('[data-toggle]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const field = $(btn.dataset.toggle);
+    const visible = field.type === 'password';
+    field.type = visible ? 'text' : 'password';
+    btn.textContent = visible ? 'HIDE' : 'SHOW';
+  });
+});
+document.querySelectorAll('[data-back]').forEach(btn => {
+  btn.addEventListener('click', () => showPanel(btn.dataset.back));
+});
+$('forgotLink').addEventListener('click', () => showPanel('resetEmailPanel'));
+$('codeLoginLink').addEventListener('click', () => showPanel('codeEmailPanel'));
+$('signupLink').addEventListener('click', () => {
+  $('username').focus();
+  message('Enter a username or email and a password (more than 8 characters) to create your account.', 'info');
+});
+
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  clearMessage();
+
+  const identifier = $('username').value.trim();
+  const password = $('password').value;
+  const teacherPin = $('teacherCode').value.trim();
+
+  if (!identifier) {
+    message('Please enter your username or email address.', 'error');
+    $('username').focus();
+    return;
+  }
+  if (!password) {
+    message('Please enter your password.', 'error');
+    $('password').focus();
+    return;
+  }
+  if (password.length <= 8) {
+    message('Password must be more than 8 characters (minimum 9 characters).', 'error');
+    $('password').focus();
+    return;
+  }
+
+  if (teacherPin) {
+    if (!validSixDigitPin(teacherPin)) {
+      message('Teacher PIN must be a 6-digit number.', 'error');
+      $('teacherCode').focus();
+      return;
+    }
+    if (teacherPin !== getSharedTeacherPin()) {
+      message('Invalid 6-digit teacher PIN. Check with your teacher administrator or sign in as a student.', 'error');
+      $('teacherCode').focus();
+      return;
+    }
+  }
+
+  const existingAcc = findExistingAccount(identifier);
+  if (existingAcc) {
+    if (existingAcc.password && existingAcc.password !== password) {
+      message('Incorrect password for this account. Please try again or reset your password.', 'error');
+      $('password').focus();
+      return;
+    }
+    const updatedUser = buildUserProfile(identifier, password, teacherPin, existingAcc);
+    const roleText = updatedUser.role === 'teacher' ? 'Teacher' : 'Student';
+    completeSignIn(updatedUser, `Welcome back, ${updatedUser.username} (${roleText} access). Redirecting...`);
+  } else {
+    const newUser = buildUserProfile(identifier, password, teacherPin, null);
+    const roleText = newUser.role === 'teacher' ? 'Teacher' : 'Student';
+    completeSignIn(newUser, `Account created for ${newUser.username} (${roleText} access). Redirecting...`);
+  }
+});
+
+$('codeEmailForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('codeEmail').value.trim();
+  if (sendCode(email)) {
+    $('codeDestination').textContent = email;
+    showPanel('codeVerifyPanel');
+  }
+});
+$('codeVerifyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = $('loginOtp').value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    message('Enter the 6-digit verification code.', 'error');
+    return;
+  }
+  if (code !== DEMO_CODE) {
+    message('That code is not correct. Use 246810 in demo mode.', 'error');
+    return;
+  }
+  const existing = findExistingAccount(activeEmail);
+  const userObj = buildUserProfile(activeEmail, existing?.password || 'verified-code-login', existing?.teacherCode || '', existing);
+  completeSignIn(userObj, `Signed in as ${userObj.username}. Redirecting...`);
+});
+$('resendLoginCode').addEventListener('click', () => sendCode(activeEmail));
+
+$('resetEmailForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('resetEmail').value.trim();
+  if (sendCode(email)) {
+    $('resetDestination').textContent = email;
+    showPanel('resetVerifyPanel');
+  }
+});
+$('resetVerifyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = $('resetOtp').value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    message('Enter the 6-digit verification code.', 'error');
+    return;
+  }
+  if (code !== DEMO_CODE) {
+    message('That code is not correct. Use 246810 in demo mode.', 'error');
+    return;
+  }
+  resetCodeVerified = true;
+  showPanel('newPasswordPanel');
+  message('Code verified. Enter a new password (more than 8 characters) below.', 'info');
+});
+$('resendResetCode').addEventListener('click', () => sendCode(activeEmail));
+
+$('newPasswordForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const password = $('newPassword').value;
+  const confirm = $('confirmPassword').value;
+  if (password.length <= 8) {
+    message('Password must be more than 8 characters (minimum 9 characters).', 'error');
+    return;
+  }
+  if (password !== confirm) {
+    message('The passwords do not match.', 'error');
+    return;
+  }
+  if (!resetCodeVerified) {
+    message('Verify your email code first.', 'error');
+    return;
+  }
+
+  const existing = findExistingAccount(activeEmail);
+  if (existing) {
+    saveAccounts(getAccounts().map(a => a.id === existing.id ? { ...a, password } : a));
+  }
+
+  showPanel('passwordPanel');
+  if (existing) $('username').value = existing.username;
+  message('Password updated. Sign in with your new password.', 'success');
+});
+
+getSharedTeacherPin();
+</script>
+</body>
+</html>

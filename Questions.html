@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('quizlify-theme'),c=localStorage.getItem('quizlify-accent')}catch(e){}var d=document.documentElement;d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.accent=c||'orange'</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+body{min-height:100vh;background:var(--bg);color:var(--fg);padding:0;display:block}
+.quiz-page{padding:clamp(36px,6vw,76px) 20px 84px}
+.quiz-page .card{width:min(100%,820px);margin:0 auto;padding:clamp(22px,4vw,42px);border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);color:var(--fg);box-shadow:8px 8px 0 var(--orange)}
+.quiz-page h1,.quiz-page h2{font-family:var(--head);letter-spacing:-.025em}
+.quiz-page h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 10px}
+.quiz-page h2{font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 18px}
+.quiz-page p{color:var(--mut)}
+.quiz-page label{display:block;margin:20px 0 7px;font-weight:800;color:var(--fg)}
+.quiz-page input,.quiz-page select{width:100%;min-height:48px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:700 1rem var(--body,"Nunito Sans",sans-serif)}
+.quiz-page input:focus,.quiz-page select:focus,.quiz-page button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.quiz-page .primary-button,.quiz-page .nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:0 24px;border:0;border-radius:14px;background:var(--orange);color:var(--on-accent);font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.quiz-page .primary-button:hover,.quiz-page .nav-button:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.quiz-page .nav-button.secondary{background:var(--bar);color:var(--barfg)}
+.quiz-page button:disabled{cursor:not-allowed;opacity:.5}
+.quiz-page .hidden{display:none!important}
+.quiz-page .topline,.quiz-page .nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#progress-text{color:var(--mut);font-weight:800}#timer{color:var(--orange);font-size:1.1rem;font-weight:800}#timer.low{color:var(--bad)}
+.quiz-page .progress{height:10px;margin:15px 0 25px;overflow:hidden;border-radius:99px;background:var(--line)}
+#progress-fill{width:0;height:100%;border-radius:inherit;background:var(--orange);transition:width 160ms ease}
+#question-text{margin:0 0 20px;font-size:clamp(1.3rem,3vw,1.8rem)}
+#options{display:grid;gap:11px}
+.quiz-page .option-btn{display:block;width:100%;min-height:52px;padding:12px 15px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);text-align:left;line-height:1.4;font-weight:800}
+.quiz-page .option-btn:hover{border-color:var(--orange);background:var(--tint)}
+.quiz-page .option-btn.selected{border-color:var(--orange);background:var(--tint);box-shadow:inset 0 0 0 1px var(--orange)}
+#feedback{min-height:24px;margin:15px 0;color:var(--mut)}#score-text{font-size:1.35rem;font-weight:800;color:var(--fg)}
+#leaderboard{padding-left:26px}#leaderboard li{margin:8px 0;overflow-wrap:anywhere}
+#answer-review{display:grid;gap:18px;margin-top:26px}
+.review-item{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.review-item h3{margin:0 0 12px;font-size:1.08rem}
+.review-status{margin:0 0 12px;font-weight:800}
+.review-status.correct{color:var(--good,#287a43)}.review-status.incorrect{color:var(--bad,#b13b32)}
+.review-option{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;color:var(--fg);background:var(--bg);font-weight:800}
+.review-option .letter{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:10px;background:var(--tint);font-weight:900}
+.review-option.is-correct{border-color:#478451;background:#e5f7e9;color:#173d22}
+.review-option.is-wrong{border-color:#ad3d32;background:#fae5e3;color:#64231e}
+.review-option .mark{margin-left:auto;font-size:.9rem}
+.review-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-color-scheme:dark){.review-option.is-correct{background:#183b25;color:#e3f7e8}.review-option.is-wrong{background:#4a211e;color:#ffe9e6}}
+@media(max-width:600px){.quiz-page{padding:28px 14px 56px}.quiz-page .card{padding:22px}.quiz-page .topline{align-items:flex-start}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html#top" aria-label="Quizlify home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="ac"/><path d="M9 17l5 5 9-11" fill="none" class="ck" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Quizlify</span>
+    </a>
+  </div>
+
+  <div class="nav">
+    <button class="hb" id="hb" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a class="nl" href="index.html#top">Home</a></li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-t">Teachers <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-t">
+          <li><a href="Teacher question.html">Questions</a></li>
+          <li><a href="Test score.html">Test Scores</a></li>
+          <li><a href="teacher_resources_quizlify.html">Resources</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="nl dd-btn" aria-expanded="false" aria-controls="dd-s">Students <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <ul class="dd-menu" id="dd-s">
+          <li><a href="Questions.html">Test</a></li>
+          <li><a href="Questions.html">Practice</a></li>
+          <li><a href="Results.html">Results</a></li>
+        </ul>
+      </li>
+      <li><a class="nl" href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <div class="tools">
+      <button class="theme" id="theme" aria-label="Switch to dark mode">
+        <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+      </button>
+      <div class="pwrap" id="pwrap">
+        <button class="prof" id="profBtn" type="button" aria-label="Profile and accounts" aria-haspopup="true" aria-expanded="false" aria-controls="pp"><svg class="ic"><use href="#i-user"/></svg></button>
+        <div class="pp" id="pp" role="group" aria-label="Profile">
+          <div class="who"><span class="av" id="av"></span><div class="at"><span class="un" id="un"></span><span class="em" id="em"></span></div></div>
+          <h2 class="ph">Accounts</h2>
+          <ul id="accList"></ul>
+          <p class="em pad" id="noAcc" hidden>No accounts yet.</p>
+          <button class="pi" id="addBtn" type="button" aria-expanded="false" aria-controls="addForm">Add account</button>
+          <form class="aform" id="addForm" hidden novalidate autocomplete="off">
+            <label class="fld" for="fn">Username<input id="fn" name="username" type="text" maxlength="30" autocomplete="off"></label>
+            <label class="fld" for="fe">Gmail or email<input id="fe" name="email" type="email" maxlength="80" autocomplete="off" inputmode="email"></label>
+            <p class="err" id="err" role="alert"></p>
+            <p class="note">Demo only: this is not real Google sign-in, and no password is needed.</p>
+            <div class="row"><button class="btn" type="submit">Add account</button><button class="btn2" type="button" id="cancel">Cancel</button></div>
+          </form>
+          <button class="pi" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings <svg class="ic chev"><use href="#i-chev"/></svg></button>
+          <div id="setBox" hidden><p class="ph">Colour theme</p><div class="sw"><button class="swb" type="button" data-c="orange" aria-pressed="false"><span class="dot" style="background:#F97316;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Orange</button><button class="swb" type="button" data-c="purple" aria-pressed="false"><span class="dot" style="background:#7C3AED;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Purple</button><button class="swb" type="button" data-c="blue" aria-pressed="false"><span class="dot" style="background:#2563EB;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Blue</button><button class="swb" type="button" data-c="red" aria-pressed="false"><span class="dot" style="background:#DC2626;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Red</button><button class="swb" type="button" data-c="yellow" aria-pressed="false"><span class="dot" style="background:#EAB308;color:#111"><svg class="ic"><use href="#i-check"/></svg></span>Yellow</button><button class="swb" type="button" data-c="green" aria-pressed="false"><span class="dot" style="background:#15803D;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span>Green</button></div></div>
+          <button class="pi out" id="outBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="quiz-page">
+  <section class="card">
+    <section id="start-screen">
+      <h1>Quick Quiz</h1>
+      <p>Choose a question genre and difficulty before you start.</p>
+
+      <label for="player-name">Name for the leaderboard</label>
+      <input id="player-name" type="text" maxlength="50"
+             placeholder="Player" autocomplete="name">
+
+      <label for="genre">Question genre</label>
+      <select id="genre">
+        <option value="Geography">Geography</option>
+        <option value="History">History</option>
+        <option value="Science">Science</option>
+        <option value="Maths">Maths</option>
+        <option value="Random" selected>Random (all genres)</option>
+      </select>
+
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <label for="question-count">Number of questions</label>
+      <select id="question-count">
+        <option value="5" selected>5 questions</option>
+        <option value="10">10 questions</option>
+        <option value="20">20 questions</option>
+      </select>
+
+      <label for="time-limit">Countdown time</label>
+      <select id="time-limit">
+        <option value="30">30 seconds</option>
+        <option value="60" selected>60 seconds</option>
+        <option value="120">2 minutes</option>
+        <option value="180">3 minutes</option>
+      </select>
+
+      <button class="primary-button" id="start-btn" type="button">
+        Start quiz
+      </button>
+      <p id="setup-error" class="hidden" role="alert"></p>
+    </section>
+
+    <section id="quiz-screen" class="hidden" aria-live="polite">
+      <div class="topline">
+        <span id="progress-text"></span>
+        <span id="timer">Time: 60s</span>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div id="progress-fill"></div>
+      </div>
+
+      <h2 id="question-text"></h2>
+      <div id="options"></div>
+      <p id="feedback"></p>
+
+      <div class="nav-row">
+        <button class="nav-button secondary" id="previous-btn" type="button">
+          Previous
+        </button>
+        <button class="nav-button" id="next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden">
+      <h1>Final results</h1>
+      <p id="result-details"></p>
+      <p id="score-text"></p>
+      <p id="score-message"></p>
+      <div class="review-actions">
+        <a class="nav-button secondary" href="index.html#top">Home</a>
+        <a class="nav-button" href="leaderboard.html">View full leaderboard</a>
+        <button class="primary-button" id="restart-btn" type="button">Play again</button>
+      </div>
+      <h2 style="margin-top:30px">Answer review</h2>
+      <p>See the answer you selected and the correct answer for every question.</p>
+      <div id="answer-review" aria-live="polite"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <h2>About</h2>
+      <ul>
+        <li><a href="#" data-soon="Contact Us">Contact Us</a></li>
+        <li><a href="#" data-soon="Company">Company</a></li>
+        <li><a href="#" data-soon="Careers">Careers</a></li>
+        <li><a href="#" data-soon="Events">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Solutions</h2>
+      <ul>
+        <li><a href="#" data-soon="For Schools">For Schools</a></li>
+        <li><a href="#" data-soon="For Higher Education">For Higher Education</a></li>
+        <li><a href="#" data-soon="For Teachers">For Teachers</a></li>
+        <li><a href="#" data-soon="For Students">For Students</a></li>
+        <li><a href="#" data-soon="For Family and Friends">For Family and Friends</a></li>
+        <li><a href="#" data-soon="For Kids and Parents">For Kids and Parents</a></li>
+        <li><a href="#" data-soon="For Communities">For Communities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="#" data-soon="Help Center">Help Center</a></li>
+        <li><a href="#" data-soon="Blog">Blog</a></li>
+        <li><a href="#" data-soon="Webinars">Webinars</a></li>
+        <li><a href="#" data-soon="Safety Center">Safety Center</a></li>
+        <li><a href="#" data-soon="Guides">Guides</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 Quizlify</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const TEACHER_QUESTIONS_KEY = "quickQuizTeacherQuestions";
+
+    // Each question has a genre, difficulty, choices, and correct answer index.
+    const questionBank = [
+      // Geography — Easy
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "What is the capital of Japan?",
+        options: ["Tokyo", "Seoul", "Beijing", "Bangkok"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "Which ocean is the largest?",
+        options: ["Pacific Ocean", "Indian Ocean", "Arctic Ocean", "Atlantic Ocean"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "Which is the longest mountain chain?",
+        options: ["Himalayas", "Andes", "Alps", "Rocky Mountains"],
+        answer: 1
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "Which country has the most natural lakes?",
+        options: ["Canada", "Russia", "USA", "Brazil"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "What is the capital of Nepal?",
+        options: ["Kathmandu", "Pokhara", "Lalitpur", "Biratnagar"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "Which country is shaped like a boot?",
+        options: ["Italy", "Spain", "Greece", "Portugal"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Easy",
+        question: "Which is the smallest continent by land area?",
+        options: ["Australia", "Europe", "Antarctica", "South America"],
+        answer: 0
+      },
+
+      // Geography — Hard
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "Which river flows through Baghdad?",
+        options: ["Tigris", "Euphrates", "Jordan", "Nile"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "What is the world's largest landlocked country?",
+        options: ["Kazakhstan", "Mongolia", "Chad", "Bolivia"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "Which strait separates Spain and Morocco?",
+        options: ["Strait of Gibraltar", "Bering Strait", "Bosporus", "Strait of Hormuz"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "Which mountain range traditionally marks part of the boundary between Europe and Asia?",
+        options: ["Ural Mountains", "Alps", "Andes", "Atlas Mountains"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "Which African country was formerly called Abyssinia?",
+        options: ["Ethiopia", "Eritrea", "Sudan", "Somalia"],
+        answer: 0
+      },
+      {
+        genre: "Geography",
+        difficulty: "Hard",
+        question: "What is the capital of Laos?",
+        options: ["Luang Prabang", "Vientiane", "Chiang Mai", "Phnom Penh"],
+        answer: 1
+      },
+
+      // History — Easy
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "Who was the first president of the United States?",
+        options: ["George Washington", "Abraham Lincoln", "John Adams", "Thomas Jefferson"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "The pyramids of Giza were built by which ancient civilization?",
+        options: ["Ancient Egyptians", "Ancient Romans", "Vikings", "Aztecs"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "In which year did World War II end?",
+        options: ["1945", "1939", "1918", "1950"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "Who was known as the Maid of Orléans?",
+        options: ["Joan of Arc", "Cleopatra", "Queen Victoria", "Marie Curie"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "Which ship famously sank in 1912?",
+        options: ["Titanic", "Mayflower", "Beagle", "Santa Maria"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Easy",
+        question: "The ancient Olympic Games began in which country?",
+        options: ["Greece", "Italy", "Egypt", "China"],
+        answer: 0
+      },
+
+      // History — Hard
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "Which 1648 agreements are commonly linked to the end of the Thirty Years' War?",
+        options: ["Peace of Westphalia", "Treaty of Versailles", "Congress of Vienna", "Treaty of Utrecht"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "Who was the first emperor of a unified China?",
+        options: ["Qin Shi Huang", "Han Wudi", "Kublai Khan", "yi shin shin"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "Which Byzantine emperor ordered the compilation known as the Corpus Juris Civilis?",
+        options: ["Justinian I", "Constantine I", "Heraclius", "Basil II"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "The Meiji Restoration began in which country?",
+        options: ["Japan", "China", "Korea", "Thailand"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "Which empire was ruled by Mansa Musa in the 14th century?",
+        options: ["Mali Empire", "Songhai Empire", "Ottoman Empire", "Mughal Empire"],
+        answer: 0
+      },
+      {
+        genre: "History",
+        difficulty: "Hard",
+        question: "The storming of the Bastille took place during which revolution?",
+        options: ["French Revolution", "Russian Revolution", "American Revolution", "Haitian Revolution"],
+        answer: 0
+      },
+
+      // Science — Easy
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "Which planet is known as the Red Planet?",
+        options: ["Mars", "Venus", "Jupiter", "Mercury"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "What gas do plants absorb from the air for photosynthesis?",
+        options: ["Carbon dioxide", "Oxygen", "Hydrogen", "Helium"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "What is H2O commonly called?",
+        options: ["Water", "Hydrogen", "Salt", "Oxygen"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "What is the chemical symbol for tungsten?",
+        options: ["Au", "Ag", "W", "Fe"],
+        answer: 2
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "Which organ pumps blood around the human body?",
+        options: ["Heart", "Lungs", "Liver", "Kidneys"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "What force pulls objects toward Earth?",
+        options: ["Gravity", "Magnetism", "Friction", "Electricity"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Easy",
+        question: "What is the center of our solar system?",
+        options: ["The Sun", "Earth", "The Moon", "Jupiter"],
+        answer: 0
+      },
+
+      // Science — Hard
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "What is the SI unit of electric capacitance?",
+        options: ["Farad", "Tesla", "Watt", "Ohm"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "Which particles are the main components of an atomic nucleus?",
+        options: ["Protons and neutrons", "Protons and electrons", "Neutrons and electrons", "Photons and electrons"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "What is the name of the process by which cells divide to make two genetically identical cells?",
+        options: ["Mitosis", "Meiosis", "Osmosis", "Fermentation"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "Which gas is most abundant in Earth's atmosphere?",
+        options: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "What is the approximate pH of pure water at room temperature?",
+        options: ["7", "1", "5", "14"],
+        answer: 0
+      },
+      {
+        genre: "Science",
+        difficulty: "Hard",
+        question: "Which part of a neuron usually receives incoming signals?",
+        options: ["Dendrites", "Axon", "Myelin sheath", "Synaptic cleft"],
+        answer: 0
+      },
+
+      // Maths — Easy
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "What is 12 x 12?",
+        options: ["144", "124", "132", "154"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "What is half of 50?",
+        options: ["25", "20", "30", "15"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "How many sides does a triangle have?",
+        options: ["3", "4", "5", "6"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "What is 9 + 6?",
+        options: ["15", "14", "16", "13"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "What is 7 x 8?",
+        options: ["56", "54", "64", "48"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Easy",
+        question: "What is 100 divided by 4?",
+        options: ["25", "20", "40", "50"],
+        answer: 0
+      },
+
+      // Maths — Hard
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "What is the square root of 2025?",
+        options: ["45", "35", "55", "40"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "Solve for x: 3x + 7 = 25.",
+        options: ["6", "5", "7", "8"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "What is the sum of the interior angles of a hexagon?",
+        options: ["720 degrees", "540 degrees", "900 degrees", "1080 degrees"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "What is 15% of 240?",
+        options: ["36", "24", "30", "40"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "If a fair six-sided die is rolled, what is the probability of rolling an even number?",
+        options: ["1/2", "1/3", "2/3", "1/6"],
+        answer: 0
+      },
+      {
+        genre: "Maths",
+        difficulty: "Hard",
+        question: "What is the mode of 3, 7, 8, 12, and 20?",
+        options: ["8", "7", "10", "12"],
+        answer: 0
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    const startScreen = $("start-screen");
+    const quizScreen = $("quiz-screen");
+    const resultScreen = $("result-screen");
+    const genreSelect = $("genre");
+    const difficultySelect = $("difficulty");
+    const countSelect = $("question-count");
+    const timeSelect = $("time-limit");
+    const nameInput = $("player-name");
+    const setupError = $("setup-error");
+    const timerText = $("timer");
+    const progressFill = $("progress-fill");
+    const progressText = $("progress-text");
+    const questionText = $("question-text");
+    const optionsDiv = $("options");
+    const feedback = $("feedback");
+    const previousBtn = $("previous-btn");
+    const nextBtn = $("next-btn");
+    const resultDetails = $("result-details");
+    const scoreText = $("score-text");
+    const scoreMessage = $("score-message");
+    const answerReview = $("answer-review");
+
+    let currentQuestions = [];
+    let answers = [];
+    let currentIndex = 0;
+    let secondsLeft = 60;
+    let timerId = null;
+    let playerName = "Player";
+    let chosenGenre = "Random";
+    let chosenDifficulty = "Easy";
+    let finished = false;
+
+    function getTeacherQuestions() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(TEACHER_QUESTIONS_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+
+        return saved.filter((item) =>
+          item &&
+          typeof item.question === "string" &&
+          item.question.trim() !== "" &&
+          typeof item.genre === "string" &&
+          typeof item.difficulty === "string" &&
+          Array.isArray(item.options) &&
+          item.options.length === 4 &&
+          item.options.every((opt) => typeof opt === "string" && opt.trim() !== "") &&
+          Number.isInteger(item.answer) &&
+          item.answer >= 0 &&
+          item.answer < 4
+        );
+      } catch {
+        return [];
+      }
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+
+      return copy;
+    }
+
+    function startQuiz() {
+      clearInterval(timerId);
+      setupError.classList.add("hidden");
+
+      chosenGenre = genreSelect.value;
+      chosenDifficulty = difficultySelect.value;
+
+      // Include teacher-created questions from localStorage alongside the built-in bank.
+      const matchesFilter = (question) =>
+        question.difficulty === chosenDifficulty &&
+        (chosenGenre === "Random" || question.genre === chosenGenre);
+
+      const teacherPool = getTeacherQuestions().filter(matchesFilter);
+      const builtInPool = questionBank.filter(matchesFilter);
+      const totalAvailable = teacherPool.length + builtInPool.length;
+      const requestedCount = Number(countSelect.value);
+
+      if (totalAvailable < requestedCount) {
+        setupError.textContent =
+          `There are only ${totalAvailable} ${chosenDifficulty.toLowerCase()} ` +
+          `${chosenGenre.toLowerCase()} questions available.`;
+        setupError.classList.remove("hidden");
+        return;
+      }
+
+      // Prioritize teacher-created questions so newly added ones always appear in the quiz,
+      // then fill remaining slots from the built-in bank and shuffle the combined set.
+      const selectedTeacher = shuffle(teacherPool).slice(0, requestedCount);
+      const remainingSlots = requestedCount - selectedTeacher.length;
+      const selectedBuiltIn = shuffle(builtInPool).slice(0, remainingSlots);
+      const selectedPool = shuffle([...selectedTeacher, ...selectedBuiltIn]);
+
+      currentQuestions = selectedPool.map((item) => {
+        const correctOption = item.options[item.answer];
+        const options = shuffle(item.options);
+
+        return {
+          genre: item.genre,
+          difficulty: item.difficulty,
+          question: item.question,
+          options,
+          answer: options.indexOf(correctOption)
+        };
+      });
+
+      answers = Array(currentQuestions.length).fill(null);
+      currentIndex = 0;
+      finished = false;
+      playerName = nameInput.value.trim().slice(0, 20) || "Player";
+      secondsLeft = Number(timeSelect.value);
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      updateTimer();
+      showQuestion();
+
+      timerId = setInterval(() => {
+        secondsLeft -= 1;
+        updateTimer();
+
+        if (secondsLeft <= 0) {
+          finishQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      timerText.textContent = `Time: ${secondsLeft}s`;
+      timerText.classList.toggle("low", secondsLeft <= 10);
+    }
+
+    function showQuestion() {
+      const question = currentQuestions[currentIndex];
+
+      progressText.textContent =
+        `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+
+      progressFill.style.width =
+        `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+
+      questionText.textContent = question.question;
+      optionsDiv.replaceChildren();
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-btn";
+        button.textContent = option;
+        button.setAttribute(
+          "aria-pressed",
+          String(answers[currentIndex] === index)
+        );
+
+        if (answers[currentIndex] === index) {
+          button.classList.add("selected");
+        }
+
+        button.addEventListener("click", () => {
+          answers[currentIndex] = index;
+          showQuestion();
+        });
+
+        optionsDiv.appendChild(button);
+      });
+
+      feedback.textContent = answers[currentIndex] === null
+        ? "Choose an answer. You can skip and come back to it."
+        : "Answer saved. You can select another choice to change it.";
+
+      previousBtn.disabled = currentIndex === 0;
+      nextBtn.textContent =
+        currentIndex === currentQuestions.length - 1
+          ? "Finish quiz"
+          : "Next";
+    }
+
+    function goNext() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex += 1;
+        showQuestion();
+      } else {
+        finishQuiz(false);
+      }
+    }
+
+    function goPrevious() {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        showQuestion();
+      }
+    }
+
+    function finishQuiz(timeExpired) {
+      if (finished) return;
+
+      finished = true;
+      clearInterval(timerId);
+
+      const score = currentQuestions.reduce((total, question, index) => {
+        return total + (answers[index] === question.answer ? 1 : 0);
+      }, 0);
+
+      const total = currentQuestions.length;
+      const percentage = Math.round((score / total) * 100);
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      resultDetails.textContent =
+        `${chosenGenre} genre · ${chosenDifficulty} difficulty`;
+
+      scoreText.textContent =
+        `${playerName}, your score is ${score} out of ${total} (${percentage}%).`;
+
+      if (timeExpired) {
+        scoreMessage.textContent =
+          "Time is up. Unanswered questions count as incorrect.";
+      } else if (percentage === 100) {
+        scoreMessage.textContent = "Perfect score!";
+      } else if (percentage >= 70) {
+        scoreMessage.textContent = "Great job!";
+      } else if (percentage >= 40) {
+        scoreMessage.textContent = "Good effort. Keep practicing!";
+      } else {
+        scoreMessage.textContent = "Keep practicing and try again!";
+      }
+
+      renderAnswerReview();
+
+      saveAndShowLeaderboard({
+        name: playerName,
+        score,
+        total,
+        genre: chosenGenre,
+        difficulty: chosenDifficulty,
+        date: new Date().toLocaleDateString()
+      });
+    }
+
+    function renderAnswerReview() {
+      answerReview.replaceChildren();
+
+      currentQuestions.forEach((question, questionIndex) => {
+        const selectedIndex = answers[questionIndex];
+        const isCorrect = selectedIndex === question.answer;
+        const item = document.createElement("article");
+        item.className = "review-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `Question ${questionIndex + 1}: ${question.question}`;
+        item.appendChild(heading);
+
+        const status = document.createElement("p");
+        status.className = `review-status ${isCorrect ? "correct" : "incorrect"}`;
+        status.textContent = isCorrect
+          ? "✓ Correct answer"
+          : selectedIndex === null
+            ? `✕ Not answered. The correct answer is ${question.options[question.answer]}.`
+            : `✕ Not quite. The correct answer is ${question.options[question.answer]}.`;
+        item.appendChild(status);
+
+        question.options.forEach((option, optionIndex) => {
+          const row = document.createElement("div");
+          row.className = "review-option";
+          if (optionIndex === question.answer) row.classList.add("is-correct");
+          if (optionIndex === selectedIndex && !isCorrect) row.classList.add("is-wrong");
+
+          const letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = String.fromCharCode(65 + optionIndex);
+          row.appendChild(letter);
+
+          const answerText = document.createElement("span");
+          answerText.textContent = option;
+          row.appendChild(answerText);
+
+          if (optionIndex === question.answer) {
+            const mark = document.createElement("span");
+            mark.className = "mark";
+            mark.textContent = "Correct answer";
+            row.appendChild(mark);
+          } else if (optionIndex === selectedIndex) {
+            const mark = document.createElement("span");
+            mark.className = "mark";
+            mark.textContent = "Your answer";
+            row.appendChild(mark);
+          }
+          item.appendChild(row);
+        });
+
+        answerReview.appendChild(item);
+      });
+    }
+
+    function saveAndShowLeaderboard(newEntry) {
+      const storageKey = "quickQuizLeaderboard";
+      let scores = [];
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+        if (Array.isArray(saved)) {
+          scores = saved;
+        }
+      } catch {
+        scores = [];
+      }
+
+      scores.push(newEntry);
+      try { localStorage.setItem("quickQuizLatestScore", JSON.stringify(newEntry)); } catch {}
+
+      scores.sort((a, b) =>
+        (b.score / b.total) - (a.score / a.total) || b.score - a.score
+      );
+
+      // Keep every player's result so the full leaderboard is available.
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(scores));
+      } catch {
+        // The quiz can still show this score if browser storage is unavailable.
+      }
+    }
+
+    function restart() {
+      clearInterval(timerId);
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    }
+
+    $("start-btn").addEventListener("click", startQuiz);
+    previousBtn.addEventListener("click", goPrevious);
+    nextBtn.addEventListener("click", goNext);
+    $("restart-btn").addEventListener("click", restart);
+  </script>
+</body>
+</html>
